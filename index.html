@@ -7,19 +7,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: painel de vendas direto, para olhar no celular
-   IDEA: placar de metas por marca
-   PICTURE: cartões com faturado grande, % e barra de progresso
-   COLOUR and TYPE: fundo quase preto, cores das marcas (vermelho, verde, amarelo); Inter
-   LAYOUT: uma coluna no celular, três colunas no desktop */
-:root{color-scheme:dark;--bg:#111114;--card:#202026;--ink:#fff;--mute:#a3a3ae;--line:#37373e}
+:root{color-scheme:dark;--bg:#111114;--card:#202026;--card2:#2a2a31;--ink:#fff;--mute:#a3a3ae;--line:#37373e;--ok:#3ccf7a;--bad:#ff6b6b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
-.sub{color:var(--mute);margin:0 0 24px;font-weight:500}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 14px;font-weight:800;text-wrap:balance}
+.upd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#1d3a8a;border:1px solid #3b6cf0;border-radius:16px;padding:12px 18px;margin:0 0 24px}
+.upd .dot{width:10px;height:10px;border-radius:50%;background:#7fb0ff;box-shadow:0 0 0 4px rgba(127,176,255,.25);flex:none}
+.upd .k{font-size:12px;font-weight:700;color:#bcd3ff;text-transform:uppercase;letter-spacing:.04em}
+.upd .v{font-size:20px;font-weight:800;white-space:nowrap}
+.upd .dia{margin-left:auto;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
-.card{background:var(--card);border-radius:22px;padding:22px 22px 20px}
+.card{background:var(--card);border-radius:22px;padding:22px 22px 20px;border-top:5px solid var(--c)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .tag{background:var(--c);color:#111;font-weight:800;border-radius:999px;padding:4px 14px;font-size:15px}
 .nome{color:var(--mute);font-size:14px;font-weight:600}
@@ -31,20 +30,26 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:80
 .bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .8s ease}
 .bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.8}
 .legend{color:var(--mute);font-size:12px;margin-bottom:14px}
-dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0;border-top:1px solid var(--line);padding-top:14px}
+h3{font-size:13px;color:var(--mute);font-weight:700;margin:16px 0 8px;text-transform:uppercase;letter-spacing:.04em}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0}
 dt{color:var(--mute);font-size:13px;font-weight:600}
 dd{margin:0;font-weight:700;white-space:nowrap}
-.ok{color:#3ccf7a}.bad{color:#ff6b6b}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card2);border-radius:14px;padding:12px 14px;border-left:4px solid var(--st,var(--line))}
+.kpi .n{font-size:22px;font-weight:800;white-space:nowrap}
+.kpi .m{font-size:12px;color:var(--mute);font-weight:600}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
 .foot{color:var(--mute);font-size:13px;margin-top:22px}
+@media(max-width:420px){.upd .dia{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1 id="titulo">Metas do mês</h1>
-  <p class="sub" id="sub"></p>
+  <div class="upd"><span class="dot"></span><div><div class="k">Última atualização</div><div class="v" id="upd"></div></div><span class="dia" id="dia"></span></div>
   <div class="grid" id="grid"></div>
-  <p class="foot">A meta é medida pelo faturado. A linha branca na barra mostra onde a meta acumulada deveria estar hoje.</p>
+  <p class="foot">A meta é medida pelo faturado. A linha branca na barra mostra onde a meta acumulada deveria estar hoje. Prazo e desconto: verde quando estão dentro da meta, vermelho quando passam.</p>
 </div>
 <script>
 {
@@ -52,26 +57,30 @@ dd{margin:0;font-weight:700;white-space:nowrap}
 const DADOS = {
   mes: "Dezembro",
   atualizado: "01/12/2026",
+  hora: "18:00",
   diaUtil: 1,
   diasUteis: 23,
   marcas: [
-    {tag:"IM / DK", nome:"Integralmedica · Darkness", cor:"#e6282d", meta:1423373.67, faturado:0, metaDiaAcum:61885.81, posit:0, positMeta:91, positBase:190, novos:0, novosMeta:5},
-    {tag:"NFY", nome:"Nutrify", cor:"#28aa5a", meta:118688.35, faturado:0, metaDiaAcum:5160.36, posit:0, positMeta:38, positBase:80, novos:0, novosMeta:2},
-    {tag:"ON", nome:"Optimum Nutrition", cor:"#ebaa1e", meta:9786.46, faturado:0, metaDiaAcum:425.50, posit:0, positMeta:29, positBase:61, novos:0, novosMeta:2}
+    {tag:"IM / DK", nome:"Integralmedica · Darkness", cor:"#e6282d", meta:1423373.67, faturado:0, metaDiaAcum:61885.81, prazoMeta:50, prazo:0, descMeta:45, desc:0, posit:0, positMeta:91, positBase:190, novos:0, novosMeta:5, devol:4163.28, ruptura:0, bonifTrade:0},
+    {tag:"NFY", nome:"Nutrify", cor:"#28aa5a", meta:118688.35, faturado:0, metaDiaAcum:5160.36, prazoMeta:50, prazo:0, descMeta:45, desc:0, posit:0, positMeta:38, positBase:80, novos:0, novosMeta:2, devol:0, ruptura:0, bonifTrade:0},
+    {tag:"ON", nome:"Optimum Nutrition", cor:"#ebaa1e", meta:9786.46, faturado:0, metaDiaAcum:425.50, prazoMeta:50, prazo:0, descMeta:45, desc:0, posit:0, positMeta:29, positBase:61, novos:0, novosMeta:2, devol:0, ruptura:0, bonifTrade:0}
   ]
 };
 /*DADOS-FIM*/
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const pc = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const st = (atual, meta) => atual <= meta ? "var(--ok)" : "var(--bad)";
 document.getElementById("titulo").textContent = "Metas de " + DADOS.mes;
-document.getElementById("sub").textContent = `Atualizado em ${DADOS.atualizado} · dia útil ${DADOS.diaUtil} de ${DADOS.diasUteis}`;
+document.getElementById("upd").textContent = DADOS.atualizado + (DADOS.hora ? " às " + DADOS.hora : "");
+document.getElementById("dia").textContent = `Dia útil ${DADOS.diaUtil} de ${DADOS.diasUteis}`;
 const restantes = Math.max(DADOS.diasUteis - DADOS.diaUtil + 1, 1);
 document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
   const p = m.meta ? m.faturado/m.meta*100 : 0;
   const falta = Math.max(m.meta - m.faturado, 0);
   const ritmo = m.meta ? Math.min(m.metaDiaAcum/m.meta*100,100) : 0;
   const dif = m.faturado - m.metaDiaAcum;
+  const pFalta = Math.max(m.positMeta - m.posit, 0);
   return `<section class="card" style="--c:${esc(m.cor)}">
     <div class="top"><span class="tag">${esc(m.tag)}</span><span class="nome">${esc(m.nome)}</span></div>
     <div class="big"><div><div class="lbl">Faturado</div><div class="fat">${brl(m.faturado)}</div></div>
@@ -83,8 +92,22 @@ document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
       <div><dt>Precisa por dia útil</dt><dd>${brl(falta/restantes)}</dd></div>
       <div><dt>Meta acumulada hoje</dt><dd>${brl(m.metaDiaAcum)}</dd></div>
       <div><dt>Diferença</dt><dd class="${dif>=0?'ok':'bad'}">${brl(dif)}</dd></div>
-      <div><dt>Positivação</dt><dd>${m.posit} / ${m.positMeta}</dd></div>
-      <div><dt>Novos clientes</dt><dd>${m.novos} / ${m.novosMeta}</dd></div>
+    </dl>
+    <h3>Prazo e desconto</h3>
+    <div class="kpis">
+      <div class="kpi" style="--st:${st(m.prazo,m.prazoMeta)}"><div class="lbl">Prazo atual</div><div class="n">${m.prazo} dias</div><div class="m">Meta ${m.prazoMeta} dias</div></div>
+      <div class="kpi" style="--st:${st(m.desc,m.descMeta)}"><div class="lbl">Desconto atual</div><div class="n">${pc(m.desc)}</div><div class="m">Meta ${pc(m.descMeta)}</div></div>
+    </div>
+    <h3>Clientes</h3>
+    <div class="kpis">
+      <div class="kpi" style="--st:${m.posit>=m.positMeta?'var(--ok)':'var(--bad)'}"><div class="lbl">Positivação</div><div class="n">${m.posit} / ${m.positMeta}</div><div class="m">Falta ${pFalta} · base ${m.positBase}</div></div>
+      <div class="kpi" style="--st:${m.novos>=m.novosMeta?'var(--ok)':'var(--bad)'}"><div class="lbl">Novos clientes</div><div class="n">${m.novos} / ${m.novosMeta}</div><div class="m">Falta ${Math.max(m.novosMeta-m.novos,0)}</div></div>
+    </div>
+    <h3>Outros</h3>
+    <dl>
+      <div><dt>Devoluções</dt><dd class="${m.devol>0?'bad':''}">${brl(m.devol)}</dd></div>
+      <div><dt>Ruptura</dt><dd>${brl(m.ruptura)}</dd></div>
+      <div><dt>Bonif. trade</dt><dd>${brl(m.bonifTrade)}</dd></div>
     </dl>
   </section>`;
 }).join("");
