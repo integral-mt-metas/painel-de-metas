@@ -40,6 +40,20 @@ dd{margin:0;font-weight:700;white-space:nowrap}
 .kpi .m{font-size:12px;color:var(--mute);font-weight:600}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 .foot{color:var(--mute);font-size:13px;margin-top:22px}
+.tabs{display:none;gap:8px;margin:0 0 14px}
+.tabs button{flex:1;font:700 15px Inter,system-ui,sans-serif;color:var(--mute);background:var(--card);border:2px solid transparent;border-radius:999px;padding:10px 8px;min-height:44px;cursor:pointer}
+.tabs button.on{color:#111;background:var(--c);border-color:var(--c)}
+.tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hint{display:none;color:var(--mute);font-size:13px;text-align:center;margin:10px 0 0}
+.dots{display:none;justify-content:center;gap:8px;margin-top:12px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .2s}
+.dots i.on{background:#fff;width:22px;border-radius:99px}
+@media(max-width:1000px){
+ .tabs,.dots{display:flex}.hint{display:block}
+ .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*max(4vw,16px));padding:0 max(4vw,16px);scroll-padding:0 max(4vw,16px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .grid::-webkit-scrollbar{display:none}
+ .card{flex:0 0 100%;scroll-snap-align:start}
+}
 @media(max-width:420px){.upd .dia{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -48,7 +62,10 @@ dd{margin:0;font-weight:700;white-space:nowrap}
 <div class="wrap">
   <h1 id="titulo">Metas do mês</h1>
   <div class="upd"><span class="dot"></span><div><div class="k">Última atualização</div><div class="v" id="upd"></div></div><span class="dia" id="dia"></span></div>
+  <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
+  <div class="dots" id="dots"></div>
+  <p class="hint">Arraste para o lado para ver as outras marcas</p>
   <p class="foot">A meta é medida pelo faturado. A linha branca na barra mostra onde a meta acumulada deveria estar hoje. Prazo e desconto: verde quando estão dentro da meta, vermelho quando passam.</p>
 </div>
 <script>
@@ -111,6 +128,15 @@ document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
     </dl>
   </section>`;
 }).join("");
+const grid=document.getElementById("grid"), cards=[...grid.children];
+const tabs=document.getElementById("tabs"), dots=document.getElementById("dots");
+tabs.innerHTML=DADOS.marcas.map((m,i)=>`<button type="button" data-i="${i}" style="--c:${esc(m.cor)}">${esc(m.tag)}</button>`).join("");
+dots.innerHTML=DADOS.marcas.map(()=>"<i></i>").join("");
+const marcar=i=>{[...tabs.children].forEach((b,j)=>b.classList.toggle("on",j===i));[...dots.children].forEach((d,j)=>d.classList.toggle("on",j===i));};
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;grid.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:"smooth"});marcar(i);});
+let t;grid.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(grid.scrollLeft/(cards[0].offsetWidth+12));marcar(Math.min(Math.max(i,0),cards.length-1));},60);},{passive:true});
+document.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const on=[...tabs.children].findIndex(b=>b.classList.contains("on"));const i=Math.min(Math.max(on+(e.key==="ArrowRight"?1:-1),0),cards.length-1);tabs.children[i].click();});
+marcar(0);
 }
 </script>
 </body>
