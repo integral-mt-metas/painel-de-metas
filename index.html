@@ -66,7 +66,7 @@ dd{margin:0;font-weight:700;white-space:nowrap}
   <div class="grid" id="grid"></div>
   <div class="dots" id="dots"></div>
   <p class="hint">Arraste para o lado para ver as outras marcas</p>
-  <p class="foot">A linha branca na barra mostra onde a meta acumulada deveria estar hoje. Prazo e desconto: verde quando estão dentro da meta, vermelho quando passam.</p>
+  <p class="foot">Prazo e desconto: verde quando estão dentro da meta, vermelho quando passam.</p>
 </div>
 <script>
 {
@@ -78,9 +78,9 @@ const DADOS = {
   diaUtil: 1,
   diasUteis: 23,
   marcas: [
-    {tag:"IM / DK", nome:"Integralmedica · Darkness", cor:"#e6282d", meta:1423373.67, faturado:0, metaDiaAcum:61885.81, prazoMeta:50, prazo:0, descMeta:45, desc:0, posit:0, positMeta:91, positBase:190, novos:0, novosMeta:5, devol:4163.28, ruptura:0, bonifTrade:0},
-    {tag:"NFY", nome:"Nutrify", cor:"#28aa5a", meta:118688.35, faturado:0, metaDiaAcum:5160.36, prazoMeta:50, prazo:0, descMeta:45, desc:0, posit:0, positMeta:38, positBase:80, novos:0, novosMeta:2, devol:0, ruptura:0, bonifTrade:0},
-    {tag:"ON", nome:"Optimum Nutrition", cor:"#ebaa1e", meta:9786.46, faturado:0, metaDiaAcum:425.50, prazoMeta:50, prazo:0, descMeta:45, desc:0, posit:0, positMeta:29, positBase:61, novos:0, novosMeta:2, devol:0, ruptura:0, bonifTrade:0}
+    {tag:"IM / DK", nome:"Integralmedica · Darkness", cor:"#e6282d", meta:1423373.67, faturado:0, vendido:0, metaDiaAcum:61885.81, prazoMeta:50, prazo:0, descMeta:45, desc:0, posit:0, positMeta:91, positBase:190, novos:0, novosMeta:5, devol:4163.28, ruptura:0, bonifTrade:0},
+    {tag:"NFY", nome:"Nutrify", cor:"#28aa5a", meta:118688.35, faturado:0, vendido:0, metaDiaAcum:5160.36, prazoMeta:50, prazo:0, descMeta:45, desc:0, posit:0, positMeta:38, positBase:80, novos:0, novosMeta:2, devol:0, ruptura:0, bonifTrade:0},
+    {tag:"ON", nome:"Optimum Nutrition", cor:"#ebaa1e", meta:9786.46, faturado:0, vendido:0, metaDiaAcum:425.50, prazoMeta:50, prazo:0, descMeta:45, desc:0, posit:0, positMeta:29, positBase:61, novos:0, novosMeta:2, devol:0, ruptura:0, bonifTrade:0}
   ]
 };
 /*DADOS-FIM*/
@@ -102,12 +102,11 @@ document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
     <div class="top"><span class="tag">${esc(m.tag)}</span><span class="nome">${esc(m.nome)}</span></div>
     <div class="big"><div><div class="lbl">Faturado</div><div class="fat">${brl(m.faturado)}</div></div>
       <div style="text-align:right"><div class="lbl">Atingido</div><div class="pct">${pc(p)}</div></div></div>
-    <div class="bar"><i style="width:${Math.min(p,100)}%"></i><b style="left:${ritmo}%"></b></div>
+    <div class="bar"><i style="width:${Math.min(p,100)}%"></i></div>
     <div class="legend">Meta ${brl(m.meta)}</div>
     <dl>
       <div><dt>Falta</dt><dd>${brl(falta)}</dd></div>
-      <div><dt>Meta acumulada hoje</dt><dd>${brl(m.metaDiaAcum)}</dd></div>
-      <div><dt>Diferença</dt><dd class="${dif>=0?'ok':'bad'}">${brl(dif)}</dd></div>
+      <div><dt>Vendido</dt><dd>${brl(m.vendido||0)}</dd></div>
     </dl>
     <h3>Prazo e desconto</h3>
     <div class="kpis">
