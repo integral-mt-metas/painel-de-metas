@@ -66,7 +66,7 @@ dd{margin:0;font-weight:700;white-space:nowrap}
   <div class="grid" id="grid"></div>
   <div class="dots" id="dots"></div>
   <p class="hint">Arraste para o lado para ver as outras marcas</p>
-  <p class="foot">A meta é medida pelo faturado. A linha branca na barra mostra onde a meta acumulada deveria estar hoje. Prazo e desconto: verde quando estão dentro da meta, vermelho quando passam.</p>
+  <p class="foot">A linha branca na barra mostra onde a meta acumulada deveria estar hoje. Prazo e desconto: verde quando estão dentro da meta, vermelho quando passam.</p>
 </div>
 <script>
 {
@@ -106,7 +106,6 @@ document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
     <div class="legend">Meta ${brl(m.meta)}</div>
     <dl>
       <div><dt>Falta</dt><dd>${brl(falta)}</dd></div>
-      <div><dt>Precisa por dia útil</dt><dd>${brl(falta/restantes)}</dd></div>
       <div><dt>Meta acumulada hoje</dt><dd>${brl(m.metaDiaAcum)}</dd></div>
       <div><dt>Diferença</dt><dd class="${dif>=0?'ok':'bad'}">${brl(dif)}</dd></div>
     </dl>
