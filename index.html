@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metas do Mês</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: painel de vendas direto, para olhar no celular
+   IDEA: placar de metas por marca
+   PICTURE: cartões com faturado grande, % e barra de progresso
+   COLOUR and TYPE: fundo quase preto, cores das marcas (vermelho, verde, amarelo); Inter
+   LAYOUT: uma coluna no celular, três colunas no desktop */
+:root{color-scheme:dark;--bg:#111114;--card:#202026;--ink:#fff;--mute:#a3a3ae;--line:#37373e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 24px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--card);border-radius:22px;padding:22px 22px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{background:var(--c);color:#111;font-weight:800;border-radius:999px;padding:4px 14px;font-size:15px}
+.nome{color:var(--mute);font-size:14px;font-weight:600}
+.big{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.fat{font-size:clamp(28px,7vw,38px);font-weight:800;white-space:nowrap}
+.pct{font-size:clamp(28px,7vw,38px);font-weight:800;color:var(--c);white-space:nowrap}
+.lbl{color:var(--mute);font-size:13px;font-weight:600}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px;position:relative}
+.bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .8s ease}
+.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.8}
+.legend{color:var(--mute);font-size:12px;margin-bottom:14px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0;border-top:1px solid var(--line);padding-top:14px}
+dt{color:var(--mute);font-size:13px;font-weight:600}
+dd{margin:0;font-weight:700;white-space:nowrap}
+.ok{color:#3ccf7a}.bad{color:#ff6b6b}
+.foot{color:var(--mute);font-size:13px;margin-top:22px}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="titulo">Metas do mês</h1>
+  <p class="sub" id="sub"></p>
+  <div class="grid" id="grid"></div>
+  <p class="foot">A meta é medida pelo faturado. A linha branca na barra mostra onde a meta acumulada deveria estar hoje.</p>
+</div>
+<script>
+{
+/*DADOS-INICIO*/
+const DADOS = {
+  mes: "Dezembro",
+  atualizado: "01/12/2026",
+  diaUtil: 1,
+  diasUteis: 23,
+  marcas: [
+    {tag:"IM / DK", nome:"Integralmedica · Darkness", cor:"#e6282d", meta:1423373.67, faturado:0, metaDiaAcum:61885.81, posit:0, positMeta:91, positBase:190, novos:0, novosMeta:5},
+    {tag:"NFY", nome:"Nutrify", cor:"#28aa5a", meta:118688.35, faturado:0, metaDiaAcum:5160.36, posit:0, positMeta:38, positBase:80, novos:0, novosMeta:2},
+    {tag:"ON", nome:"Optimum Nutrition", cor:"#ebaa1e", meta:9786.46, faturado:0, metaDiaAcum:425.50, posit:0, positMeta:29, positBase:61, novos:0, novosMeta:2}
+  ]
+};
+/*DADOS-FIM*/
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const pc = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("titulo").textContent = "Metas de " + DADOS.mes;
+document.getElementById("sub").textContent = `Atualizado em ${DADOS.atualizado} · dia útil ${DADOS.diaUtil} de ${DADOS.diasUteis}`;
+const restantes = Math.max(DADOS.diasUteis - DADOS.diaUtil + 1, 1);
+document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
+  const p = m.meta ? m.faturado/m.meta*100 : 0;
+  const falta = Math.max(m.meta - m.faturado, 0);
+  const ritmo = m.meta ? Math.min(m.metaDiaAcum/m.meta*100,100) : 0;
+  const dif = m.faturado - m.metaDiaAcum;
+  return `<section class="card" style="--c:${esc(m.cor)}">
+    <div class="top"><span class="tag">${esc(m.tag)}</span><span class="nome">${esc(m.nome)}</span></div>
+    <div class="big"><div><div class="lbl">Faturado</div><div class="fat">${brl(m.faturado)}</div></div>
+      <div style="text-align:right"><div class="lbl">Atingido</div><div class="pct">${pc(p)}</div></div></div>
+    <div class="bar"><i style="width:${Math.min(p,100)}%"></i><b style="left:${ritmo}%"></b></div>
+    <div class="legend">Meta ${brl(m.meta)}</div>
+    <dl>
+      <div><dt>Falta</dt><dd>${brl(falta)}</dd></div>
+      <div><dt>Precisa por dia útil</dt><dd>${brl(falta/restantes)}</dd></div>
+      <div><dt>Meta acumulada hoje</dt><dd>${brl(m.metaDiaAcum)}</dd></div>
+      <div><dt>Diferença</dt><dd class="${dif>=0?'ok':'bad'}">${brl(dif)}</dd></div>
+      <div><dt>Positivação</dt><dd>${m.posit} / ${m.positMeta}</dd></div>
+      <div><dt>Novos clientes</dt><dd>${m.novos} / ${m.novosMeta}</dd></div>
+    </dl>
+  </section>`;
+}).join("");
+}
+</script>
+</body>
+</html>
