@@ -78,7 +78,7 @@ dd{margin:0;font-weight:700;white-space:nowrap}
 <body>
 <div class="wrap">
   <h1 id="titulo">Metas do mês</h1>
-  <div class="upd"><span class="dot"></span><div><div class="k">Última atualização</div><div class="v" id="upd"></div></div><span class="dia" id="dia"></span></div>
+  <div class="upd"><span class="dot"></span><div><div class="k">Última atualização</div><div class="v" id="upd"></div></div></div>
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
   <div class="dots" id="dots"></div>
@@ -107,7 +107,6 @@ const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const st = (atual, meta) => atual <= meta ? "var(--ok)" : "var(--bad)";
 document.getElementById("titulo").textContent = "Metas de " + DADOS.mes;
 document.getElementById("upd").textContent = DADOS.atualizado + (DADOS.hora ? " às " + DADOS.hora : "");
-document.getElementById("dia").textContent = `Dia útil ${DADOS.diaUtil} de ${DADOS.diasUteis}`;
 const restantes = Math.max(DADOS.diasUteis - DADOS.diaUtil + 1, 1);
 document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
   const p = m.meta ? m.faturado/m.meta*100 : 0;
