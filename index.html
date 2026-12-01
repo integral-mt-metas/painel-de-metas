@@ -38,6 +38,8 @@ dd{margin:0;font-weight:700;white-space:nowrap}
 .kpi{background:var(--card2);border-radius:14px;padding:12px 14px;border-left:4px solid var(--st,var(--line))}
 .kpi .n{font-size:22px;font-weight:800;white-space:nowrap}
 .kpi .m{font-size:12px;color:var(--mute);font-weight:600}
+.outros{grid-template-columns:repeat(3,1fr);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.outros dd{font-size:14px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 .foot{color:var(--mute);font-size:13px;margin-top:22px}
 .tabs{display:none;gap:8px;margin:0 0 14px}
@@ -54,7 +56,22 @@ dd{margin:0;font-weight:700;white-space:nowrap}
  .grid::-webkit-scrollbar{display:none}
  .card{flex:0 0 100%;scroll-snap-align:start}
 }
-@media(max-width:420px){.upd .dia{margin-left:0}}
+@media(max-width:1000px){
+ .wrap{min-height:100dvh;display:flex;flex-direction:column;padding:12px 14px 10px}
+ h1{font-size:22px;margin:0 0 8px}
+ .upd{padding:8px 12px;margin:0 0 10px;gap:10px;border-radius:12px}
+ .upd .k{font-size:10px}.upd .v{font-size:16px}.upd .dia{font-size:12px;padding:4px 10px;margin-left:auto}
+ .tabs{margin:0 0 10px}.tabs button{min-height:38px;padding:6px;font-size:14px}
+ .card{padding:14px 14px 12px;border-radius:18px;border-top-width:4px}
+ .tag{font-size:13px;padding:2px 10px}.nome{font-size:12px}
+ .big{margin:8px 0 4px}.fat,.pct{font-size:28px;line-height:1.1}
+ .lbl{font-size:11px}.bar{height:9px;margin:4px 0 2px}.legend{font-size:11px;margin-bottom:8px}
+ .kpis{gap:7px}.kpi{padding:7px 10px;border-radius:11px;border-left-width:3px}
+ .kpi .n{font-size:16px;line-height:1.25}.kpi .m{font-size:10.5px}
+ .outros{margin-top:8px;padding-top:8px;gap:4px 8px}.outros dt{font-size:11px}.outros dd{font-size:13px}
+ .dots{margin-top:8px}.hint{font-size:11px;margin:4px 0 0}.foot{display:none}
+}
+@media(max-width:420px){.upd .dia{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
@@ -95,8 +112,6 @@ const restantes = Math.max(DADOS.diasUteis - DADOS.diaUtil + 1, 1);
 document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
   const p = m.meta ? m.faturado/m.meta*100 : 0;
   const falta = Math.max(m.meta - m.faturado, 0);
-  const ritmo = m.meta ? Math.min(m.metaDiaAcum/m.meta*100,100) : 0;
-  const dif = m.faturado - m.metaDiaAcum;
   const pFalta = Math.max(m.positMeta - m.posit, 0);
   return `<section class="card" style="--c:${esc(m.cor)}">
     <div class="top"><span class="tag">${esc(m.tag)}</span><span class="nome">${esc(m.nome)}</span></div>
@@ -104,22 +119,15 @@ document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
       <div style="text-align:right"><div class="lbl">Atingido</div><div class="pct">${pc(p)}</div></div></div>
     <div class="bar"><i style="width:${Math.min(p,100)}%"></i></div>
     <div class="legend">Meta ${brl(m.meta)}</div>
-    <dl>
-      <div><dt>Falta</dt><dd>${brl(falta)}</dd></div>
-      <div><dt>Vendido</dt><dd>${brl(m.vendido||0)}</dd></div>
-    </dl>
-    <h3>Prazo e desconto</h3>
     <div class="kpis">
+      <div class="kpi"><div class="lbl">Falta</div><div class="n">${brl(falta)}</div></div>
+      <div class="kpi"><div class="lbl">Vendido</div><div class="n">${brl(m.vendido||0)}</div></div>
       <div class="kpi" style="--st:${st(m.prazo,m.prazoMeta)}"><div class="lbl">Prazo atual</div><div class="n">${m.prazo} dias</div><div class="m">Meta ${m.prazoMeta} dias</div></div>
       <div class="kpi" style="--st:${st(m.desc,m.descMeta)}"><div class="lbl">Desconto atual</div><div class="n">${pc(m.desc)}</div><div class="m">Meta ${pc(m.descMeta)}</div></div>
-    </div>
-    <h3>Clientes</h3>
-    <div class="kpis">
       <div class="kpi" style="--st:${m.posit>=m.positMeta?'var(--ok)':'var(--bad)'}"><div class="lbl">Positivação</div><div class="n">${m.posit} / ${m.positMeta}</div><div class="m">Falta ${pFalta} · base ${m.positBase}</div></div>
       <div class="kpi" style="--st:${m.novos>=m.novosMeta?'var(--ok)':'var(--bad)'}"><div class="lbl">Novos clientes</div><div class="n">${m.novos} / ${m.novosMeta}</div><div class="m">Falta ${Math.max(m.novosMeta-m.novos,0)}</div></div>
     </div>
-    <h3>Outros</h3>
-    <dl>
+    <dl class="outros">
       <div><dt>Devoluções</dt><dd class="${m.devol>0?'bad':''}">${brl(m.devol)}</dd></div>
       <div><dt>Ruptura</dt><dd>${brl(m.ruptura)}</dd></div>
       <div><dt>Bonif. trade</dt><dd>${brl(m.bonifTrade)}</dd></div>
