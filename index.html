@@ -25,20 +25,20 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 14px;font-weight:8
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .tag{background:var(--c);color:#111;font-weight:800;border-radius:999px;padding:4px 14px;font-size:15px}
 .nome{color:var(--mute);font-size:14px;font-weight:600}
-.big{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:nowrap;margin:18px 0 10px}
+.big{margin:16px 0 6px}.big .pct{display:block;line-height:1.05}
 .fat{font-size:clamp(28px,7vw,38px);font-weight:800;white-space:nowrap}
 .pct{font-size:clamp(28px,7vw,38px);font-weight:800;color:var(--c);white-space:nowrap}
 .lbl{color:var(--mute);font-size:13px;font-weight:600}
 .bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px;position:relative}
 .bar i{position:absolute;left:0;top:0;display:block;height:100%;background:var(--c);border-radius:99px;transition:width .8s ease}.bar i.v{opacity:.35}
-.sw{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin:0 4px 0 8px;vertical-align:middle}.sw.v{opacity:.35}
-.duo{display:flex;justify-content:space-between;gap:10px}.fatbox{border-left-color:var(--c)}.fatbox .n{overflow:visible;text-overflow:clip;white-space:nowrap}.duo>div{flex:none}.afat{margin-top:4px;border-top:1px solid var(--line);padding-top:4px}
+.sw{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin:0 5px 0 0;vertical-align:middle}.sw.v{opacity:.35}
+.fatbox{border-left-color:var(--c);display:flex;flex-direction:column;justify-content:center;gap:2px}.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.row>*{white-space:nowrap}.fatbox .n{overflow:visible!important;text-overflow:clip!important}.row.sub{font-size:12px;color:var(--mute);font-weight:600;border-top:1px solid var(--line);margin-top:4px;padding-top:4px}.sw.f{margin-left:0}.legend strong{color:var(--ink)}
 .bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.8}
 .legend{color:var(--mute);font-size:12px;margin-bottom:14px}
 h3{font-size:13px;color:var(--mute);font-weight:700;margin:16px 0 8px;text-transform:uppercase;letter-spacing:.04em}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0}
 dt{color:var(--mute);font-size:13px;font-weight:600}
-dd{margin:0;font-weight:700;white-space:nowrap}
+dd{margin:0;font-weight:700;white-space:nowrap;overflow:hidden}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kpi{background:var(--card2);border-radius:14px;padding:12px 14px;border-left:4px solid var(--st,var(--line))}
 .kpi .n{font-size:22px;font-weight:800;white-space:nowrap}
@@ -72,8 +72,9 @@ dd{margin:0;font-weight:700;white-space:nowrap}
  .grid{flex:1;align-items:stretch}
  .card{display:flex;flex-direction:column;padding:clamp(14px,2.2vh,22px) 16px clamp(12px,1.8vh,18px);border-radius:20px;border-top-width:5px}
  .tag{font-size:clamp(13px,2vh,16px);padding:3px 12px}.nome{font-size:clamp(12px,1.8vh,14px)}
- .big{margin:1.4vh 0 .6vh}.fat,.pct{font-size:clamp(26px,min(5.4vh,8.6vw),46px);line-height:1.05}
- .big{flex-wrap:nowrap}
+ .big{margin:1.2vh 0 .4vh}.pct{font-size:clamp(30px,min(6vh,11vw),54px)}
+ .grid{min-height:0}.card{overflow-y:auto;scrollbar-width:none}.kpis{min-height:auto!important;grid-template-rows:auto;grid-auto-rows:1fr!important}.card>*{flex-shrink:0}.card>.kpis{flex-shrink:1}
+ .fatbox .n{font-size:clamp(15px,min(2.6vh,4.8vw),22px)}.row.sub{font-size:clamp(10.5px,1.6vh,13px)}
  .lbl{font-size:clamp(11px,1.7vh,14px)}
  .bar{height:clamp(9px,1.4vh,14px);margin:.8vh 0 .4vh}.legend{font-size:clamp(11px,1.7vh,14px);margin-bottom:1.4vh}
  .kpis{flex:1;min-height:0;gap:clamp(7px,1.1vh,12px);grid-auto-rows:1fr}
@@ -82,6 +83,7 @@ dd{margin:0;font-weight:700;white-space:nowrap}
  .outros{margin-top:1.4vh;padding-top:1.2vh;gap:4px 8px}.outros dt{font-size:clamp(11px,1.6vh,13px)}.outros dd{font-size:clamp(13px,2.2vh,18px)}
  .dots{margin-top:1.2vh}.hint{font-size:clamp(11px,1.6vh,13px);margin:.6vh 0 0}.foot{display:none}
 }
+@media(max-width:1000px) and (max-height:720px){.hint{display:none}.kpi{padding-top:6px;padding-bottom:6px}}
 @media(max-width:420px){.upd .dia{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -128,13 +130,15 @@ document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
   const pFalta = Math.max(m.positMeta - m.posit, 0);
   return `<section class="card" style="--c:${esc(m.cor)}">
     <div class="top"><span class="tag">${esc(m.tag)}</span><span class="nome">${esc(m.nome)}</span></div>
-    <div class="big"><div><div class="lbl">Vendido</div><div class="fat">${brl(vend)}</div></div>
-      <div style="text-align:right"><div class="lbl">Atingido</div><div class="pct">${pc(p)}</div></div></div>
+    <div class="big"><div class="lbl">Atingido</div><div class="pct">${pc(p)}</div></div>
     <div class="bar"><i class="v" style="width:${Math.min(p,100)}%"></i><i class="f" style="width:${Math.min(pf,100)}%"></i></div>
-    <div class="legend"><span>Meta ${brl(m.meta)}</span><span><b class="sw v"></b>Vendido <b class="sw f"></b>Faturado</span></div>
+    <div class="legend"><span><b class="sw v"></b>Vendido <strong>${brl(vend)}</strong></span><span>Meta ${brl(m.meta)}</span></div>
     <div class="kpis">
-      <div class="kpi wide fatbox"><div class="duo"><div><div class="lbl">Faturado</div><div class="n">${brl(m.faturado)}</div><div class="m">${pc(pf)} da meta</div></div>
-        <div style="text-align:right"><div class="lbl">Falta faturar</div><div class="n">${brl(falta)}</div></div></div><div class="m afat">Vendido aguardando faturamento: ${brl(aFat)}</div></div>
+      <div class="kpi wide fatbox">
+        <div class="row"><span class="lbl"><b class="sw f"></b>Faturado · ${pc(pf)}</span><span class="n">${brl(m.faturado)}</span></div>
+        <div class="row"><span class="lbl">Falta faturar</span><span class="n">${brl(falta)}</span></div>
+        <div class="row sub"><span>Aguardando faturamento</span><span>${brl(aFat)}</span></div>
+      </div>
       <div class="kpi" style="--st:${st(m.prazo,m.prazoMeta)}"><div class="lbl">Prazo atual</div><div class="n">${m.prazo} dias</div><div class="m">Meta ${m.prazoMeta} dias</div></div>
       <div class="kpi" style="--st:${st(m.desc,m.descMeta)}"><div class="lbl">Desconto atual</div><div class="n">${pc(m.desc)}</div><div class="m">Meta ${pc(m.descMeta)}</div></div>
       <div class="kpi" style="--st:${m.posit>=m.positMeta?'var(--ok)':'var(--bad)'}"><div class="lbl">Positivação</div><div class="n">${m.posit} / ${m.positMeta}</div><div class="m">Falta ${pFalta} · base ${m.positBase}</div></div>
@@ -156,7 +160,8 @@ tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
 let t;grid.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(grid.scrollLeft/(cards[0].offsetWidth+12));marcar(Math.min(Math.max(i,0),cards.length-1));},60);},{passive:true});
 document.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const on=[...tabs.children].findIndex(b=>b.classList.contains("on"));const i=Math.min(Math.max(on+(e.key==="ArrowRight"?1:-1),0),cards.length-1);tabs.children[i].click();});
 const caber=(box,els)=>{els.forEach(e=>e.style.fontSize="");let t=parseFloat(getComputedStyle(els[0]).fontSize),n=0;while(box.scrollWidth>box.clientWidth+1&&t>11&&n++<80){t-=1;els.forEach(e=>e.style.fontSize=t+"px");}};
-const ajustar=()=>{document.querySelectorAll(".big").forEach(b=>caber(b,[b.querySelector(".fat"),b.querySelector(".pct")]));document.querySelectorAll(".duo").forEach(d=>caber(d,[...d.querySelectorAll(".n")]));};
+const caberCada=els=>{els.forEach(e=>e.style.fontSize="");let t=parseFloat(getComputedStyle(els[0]).fontSize),n=0;while(els.some(e=>e.scrollWidth>e.clientWidth+1)&&t>10&&n++<80){t-=.5;els.forEach(e=>e.style.fontSize=t+"px");}};
+const ajustar=()=>{document.querySelectorAll(".fatbox .row:not(.sub)").forEach(r=>caber(r,[r.querySelector(".n")]));document.querySelectorAll(".outros").forEach(o=>caberCada([...o.querySelectorAll("dd")]));};
 ajustar();addEventListener("resize",ajustar);if(document.fonts)document.fonts.ready.then(ajustar);
 marcar(0);
 };
