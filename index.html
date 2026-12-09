@@ -95,9 +95,8 @@ dd{margin:0;font-weight:700;white-space:nowrap}
   <p class="foot">Prazo e desconto: verde quando estão dentro da meta, vermelho quando passam.</p>
 </div>
 <script>
-{
 /*DADOS-INICIO*/
-const DADOS = {
+const DADOS_PADRAO = {
   mes: "Dezembro",
   atualizado: "09/12/2026",
   hora: "16:49",
@@ -110,6 +109,7 @@ const DADOS = {
   ]
 };
 /*DADOS-FIM*/
+const iniciar = DADOS => {
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const pc = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -152,7 +152,10 @@ document.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowL
 const ajustar=()=>document.querySelectorAll(".big").forEach(b=>{const f=b.querySelector(".fat"),q=b.querySelector(".pct");f.style.fontSize=q.style.fontSize="";let t=parseFloat(getComputedStyle(f).fontSize),n=0;while(b.scrollWidth>b.clientWidth+1&&t>14&&n++<60){t-=1;f.style.fontSize=q.style.fontSize=t+"px";}});
 ajustar();addEventListener("resize",ajustar);if(document.fonts)document.fonts.ready.then(ajustar);
 marcar(0);
-}
+};
+const ctl=new AbortController();setTimeout(()=>ctl.abort(),5000);
+fetch("dados.json?t="+Date.now(),{cache:"no-store",signal:ctl.signal})
+  .then(r=>r.ok?r.json():Promise.reject()).then(d=>d,()=>DADOS_PADRAO).then(iniciar);
 </script>
 </body>
 </html>
