@@ -25,12 +25,14 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 14px;font-weight:8
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .tag{background:var(--c);color:#111;font-weight:800;border-radius:999px;padding:4px 14px;font-size:15px}
 .nome{color:var(--mute);font-size:14px;font-weight:600}
-.big{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.big{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:nowrap;margin:18px 0 10px}
 .fat{font-size:clamp(28px,7vw,38px);font-weight:800;white-space:nowrap}
 .pct{font-size:clamp(28px,7vw,38px);font-weight:800;color:var(--c);white-space:nowrap}
 .lbl{color:var(--mute);font-size:13px;font-weight:600}
 .bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px;position:relative}
-.bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .8s ease}
+.bar i{position:absolute;left:0;top:0;display:block;height:100%;background:var(--c);border-radius:99px;transition:width .8s ease}.bar i.v{opacity:.35}
+.sw{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin:0 4px 0 8px;vertical-align:middle}.sw.v{opacity:.35}
+.duo{display:flex;justify-content:space-between;gap:10px}.fatbox{border-left-color:var(--c)}.fatbox .n{overflow:visible;text-overflow:clip;white-space:nowrap}.duo>div{flex:none}.afat{margin-top:4px;border-top:1px solid var(--line);padding-top:4px}
 .bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;opacity:.8}
 .legend{color:var(--mute);font-size:12px;margin-bottom:14px}
 h3{font-size:13px;color:var(--mute);font-weight:700;margin:16px 0 8px;text-transform:uppercase;letter-spacing:.04em}
@@ -118,17 +120,21 @@ document.getElementById("titulo").textContent = "Metas de " + DADOS.mes;
 document.getElementById("upd").textContent = DADOS.atualizado + (DADOS.hora ? " às " + DADOS.hora : "");
 const restantes = Math.max(DADOS.diasUteis - DADOS.diaUtil + 1, 1);
 document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
-  const p = m.meta ? m.faturado/m.meta*100 : 0;
+  const vend = m.vendido||0;
+  const p = m.meta ? vend/m.meta*100 : 0;
+  const pf = m.meta ? m.faturado/m.meta*100 : 0;
   const falta = Math.max(m.meta - m.faturado, 0);
+  const aFat = Math.max(vend - m.faturado, 0);
   const pFalta = Math.max(m.positMeta - m.posit, 0);
   return `<section class="card" style="--c:${esc(m.cor)}">
     <div class="top"><span class="tag">${esc(m.tag)}</span><span class="nome">${esc(m.nome)}</span></div>
-    <div class="big"><div><div class="lbl">Faturado</div><div class="fat">${brl(m.faturado)}</div></div>
+    <div class="big"><div><div class="lbl">Vendido</div><div class="fat">${brl(vend)}</div></div>
       <div style="text-align:right"><div class="lbl">Atingido</div><div class="pct">${pc(p)}</div></div></div>
-    <div class="bar"><i style="width:${Math.min(p,100)}%"></i></div>
-    <div class="legend"><span>Meta ${brl(m.meta)}</span><span>Vendido ${brl(m.vendido||0)}</span></div>
+    <div class="bar"><i class="v" style="width:${Math.min(p,100)}%"></i><i class="f" style="width:${Math.min(pf,100)}%"></i></div>
+    <div class="legend"><span>Meta ${brl(m.meta)}</span><span><b class="sw v"></b>Vendido <b class="sw f"></b>Faturado</span></div>
     <div class="kpis">
-      <div class="kpi wide"><div class="lbl">Falta para a meta</div><div class="n">${brl(falta)}</div></div>
+      <div class="kpi wide fatbox"><div class="duo"><div><div class="lbl">Faturado</div><div class="n">${brl(m.faturado)}</div><div class="m">${pc(pf)} da meta</div></div>
+        <div style="text-align:right"><div class="lbl">Falta faturar</div><div class="n">${brl(falta)}</div></div></div><div class="m afat">Vendido aguardando faturamento: ${brl(aFat)}</div></div>
       <div class="kpi" style="--st:${st(m.prazo,m.prazoMeta)}"><div class="lbl">Prazo atual</div><div class="n">${m.prazo} dias</div><div class="m">Meta ${m.prazoMeta} dias</div></div>
       <div class="kpi" style="--st:${st(m.desc,m.descMeta)}"><div class="lbl">Desconto atual</div><div class="n">${pc(m.desc)}</div><div class="m">Meta ${pc(m.descMeta)}</div></div>
       <div class="kpi" style="--st:${m.posit>=m.positMeta?'var(--ok)':'var(--bad)'}"><div class="lbl">Positivação</div><div class="n">${m.posit} / ${m.positMeta}</div><div class="m">Falta ${pFalta} · base ${m.positBase}</div></div>
@@ -149,7 +155,8 @@ const marcar=i=>{[...tabs.children].forEach((b,j)=>b.classList.toggle("on",j===i
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;grid.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:"smooth"});marcar(i);});
 let t;grid.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(grid.scrollLeft/(cards[0].offsetWidth+12));marcar(Math.min(Math.max(i,0),cards.length-1));},60);},{passive:true});
 document.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const on=[...tabs.children].findIndex(b=>b.classList.contains("on"));const i=Math.min(Math.max(on+(e.key==="ArrowRight"?1:-1),0),cards.length-1);tabs.children[i].click();});
-const ajustar=()=>document.querySelectorAll(".big").forEach(b=>{const f=b.querySelector(".fat"),q=b.querySelector(".pct");f.style.fontSize=q.style.fontSize="";let t=parseFloat(getComputedStyle(f).fontSize),n=0;while(b.scrollWidth>b.clientWidth+1&&t>14&&n++<60){t-=1;f.style.fontSize=q.style.fontSize=t+"px";}});
+const caber=(box,els)=>{els.forEach(e=>e.style.fontSize="");let t=parseFloat(getComputedStyle(els[0]).fontSize),n=0;while(box.scrollWidth>box.clientWidth+1&&t>11&&n++<80){t-=1;els.forEach(e=>e.style.fontSize=t+"px");}};
+const ajustar=()=>{document.querySelectorAll(".big").forEach(b=>caber(b,[b.querySelector(".fat"),b.querySelector(".pct")]));document.querySelectorAll(".duo").forEach(d=>caber(d,[...d.querySelectorAll(".n")]));};
 ajustar();addEventListener("resize",ajustar);if(document.fonts)document.fonts.ready.then(ajustar);
 marcar(0);
 };
