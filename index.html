@@ -149,6 +149,8 @@ const marcar=i=>{[...tabs.children].forEach((b,j)=>b.classList.toggle("on",j===i
 tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;grid.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:"smooth"});marcar(i);});
 let t;grid.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(grid.scrollLeft/(cards[0].offsetWidth+12));marcar(Math.min(Math.max(i,0),cards.length-1));},60);},{passive:true});
 document.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const on=[...tabs.children].findIndex(b=>b.classList.contains("on"));const i=Math.min(Math.max(on+(e.key==="ArrowRight"?1:-1),0),cards.length-1);tabs.children[i].click();});
+const ajustar=()=>document.querySelectorAll(".big").forEach(b=>{const f=b.querySelector(".fat"),q=b.querySelector(".pct");f.style.fontSize=q.style.fontSize="";let t=parseFloat(getComputedStyle(f).fontSize),n=0;while(b.scrollWidth>b.clientWidth+1&&t>14&&n++<60){t-=1;f.style.fontSize=q.style.fontSize=t+"px";}});
+ajustar();addEventListener("resize",ajustar);if(document.fonts)document.fonts.ready.then(ajustar);
 marcar(0);
 }
 </script>
