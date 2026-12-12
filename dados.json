@@ -1,7 +1,7 @@
 {
   "mes": "Dezembro",
   "atualizado": "11/12/2026",
-  "hora": "22:28",
+  "hora": "23:48",
   "diaUtil": 9,
   "diasUteis": 23,
   "marcas": [
@@ -15,7 +15,7 @@
       "metaDiaAcum": 556972.31,
       "prazoMeta": 50,
       "prazo": 57,
-      "descMeta": 45,
+      "descMeta": 45.0,
       "desc": 58.75,
       "posit": 37,
       "positMeta": 91,
@@ -24,7 +24,7 @@
       "novosMeta": 5,
       "devol": 8079.48,
       "ruptura": 16389.64,
-      "bonifTrade": 0
+      "bonifTrade": 0.0
     },
     {
       "tag": "NFY",
@@ -36,7 +36,7 @@
       "metaDiaAcum": 46443.27,
       "prazoMeta": 50,
       "prazo": 47,
-      "descMeta": 45,
+      "descMeta": 45.0,
       "desc": 52.56,
       "posit": 11,
       "positMeta": 38,
@@ -44,7 +44,7 @@
       "novos": 0,
       "novosMeta": 2,
       "devol": 2806.0,
-      "ruptura": 99,
+      "ruptura": 99.0,
       "bonifTrade": 216.0
     },
     {
@@ -52,12 +52,12 @@
       "nome": "Optimum Nutrition",
       "cor": "#ebaa1e",
       "meta": 9786.46,
-      "faturado": 0,
+      "faturado": 0.0,
       "vendido": 21576.3,
       "metaDiaAcum": 3829.48,
       "prazoMeta": 50,
       "prazo": 0,
-      "descMeta": 45,
+      "descMeta": 45.0,
       "desc": 48.59,
       "posit": 3,
       "positMeta": 29,
@@ -65,8 +65,8 @@
       "novos": 0,
       "novosMeta": 2,
       "devol": 50.44,
-      "ruptura": 0,
-      "bonifTrade": 0
+      "ruptura": 0.0,
+      "bonifTrade": 0.0
     }
   ]
 }
