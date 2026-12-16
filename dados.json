@@ -1,7 +1,7 @@
 {
   "mes": "Dezembro",
   "atualizado": "16/12/2026",
-  "hora": "15:01",
+  "hora": "18:35",
   "diaUtil": 12,
   "diasUteis": 23,
   "marcas": [
@@ -10,21 +10,24 @@
       "nome": "Integralmedica · Darkness",
       "cor": "#e6282d",
       "meta": 1423373.67,
-      "faturado": 781587.16,
-      "vendido": 820366.32,
+      "faturado": 820366.32,
+      "vendido": 838118.32,
       "metaDiaAcum": 742629.74,
       "prazoMeta": 50,
-      "prazo": 54,
+      "prazo": 55,
       "descMeta": 45.0,
-      "desc": 58.93,
-      "posit": 46,
+      "desc": 59.02,
+      "posit": 47,
       "positMeta": 91,
       "positBase": 189,
       "novos": 1,
       "novosMeta": 5,
       "devol": 8079.48,
       "ruptura": 17848.24,
-      "bonifTrade": 0.0
+      "bonifTrade": 0.0,
+      "chave": "integralmedica",
+      "em": "2026-12-16T18:35:01-03:00",
+      "mes": "12/2026"
     },
     {
       "tag": "NFY",
@@ -45,7 +48,10 @@
       "novosMeta": 2,
       "devol": 2806.0,
       "ruptura": 99.0,
-      "bonifTrade": 216.0
+      "bonifTrade": 216.0,
+      "chave": "nutrify",
+      "em": "2026-12-16T15:01:00-03:00",
+      "mes": "12/2026"
     },
     {
       "tag": "ON",
@@ -66,7 +72,11 @@
       "novosMeta": 2,
       "devol": 50.44,
       "ruptura": 0.0,
-      "bonifTrade": 0.0
+      "bonifTrade": 0.0,
+      "chave": "glanbia",
+      "em": "2026-12-16T15:01:00-03:00",
+      "mes": "12/2026"
     }
-  ]
+  ],
+  "arquivo": {}
 }
