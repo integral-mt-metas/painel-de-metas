@@ -145,7 +145,7 @@ dd{margin:0;font-weight:700;white-space:nowrap;overflow:hidden}
 @media(max-width:1000px){.b .mes{background:var(--card);border-color:var(--line)}}
 .mes{display:inline-flex;align-items:center;justify-content:space-between;gap:8px}.mes svg{width:16px;height:16px;flex:none;color:var(--mute)}
 .roda{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:16px;width:min(330px,calc(100vw - 32px))}.roda::backdrop{background:rgba(0,0,0,.6)}
-.roda .cols{position:relative;display:grid;grid-template-columns:1.4fr 1fr;height:220px}.roda .cols::before{content:"";position:absolute;left:0;right:0;top:88px;height:44px;background:var(--card2);border-radius:12px}
+.roda .cols{position:relative;display:grid;grid-template-columns:1fr 1.4fr;height:220px}.roda .cols::before{content:"";position:absolute;left:0;right:0;top:88px;height:44px;background:var(--card2);border-radius:12px}
 .roda .col{position:relative;height:220px;padding:88px 0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:0;-webkit-mask:linear-gradient(transparent,#000 40%,#000 60%,transparent);mask:linear-gradient(transparent,#000 40%,#000 60%,transparent)}.roda .col::-webkit-scrollbar{display:none}
 .roda .col div{height:44px;line-height:44px;text-align:center;font-size:19px;font-weight:600;color:var(--mute);scroll-snap-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}.roda .col div.on{color:#fff;font-weight:800}
 .roda .col:focus-visible div.on{text-decoration:underline;text-underline-offset:6px}
@@ -174,7 +174,7 @@ dd{margin:0;font-weight:700;white-space:nowrap;overflow:hidden}
   <p class="hint">Arraste para o lado para ver as outras marcas</p>
 </div>
 <dialog class="roda" id="roda" aria-label="Escolher o mês">
-  <div class="cols"><div class="col" id="roda-mes" role="listbox" tabindex="0" aria-label="Mês"></div><div class="col" id="roda-ano" role="listbox" tabindex="0" aria-label="Ano"></div></div>
+  <div class="cols"><div class="col" id="roda-ano" role="listbox" tabindex="0" aria-label="Ano"></div><div class="col" id="roda-mes" role="listbox" tabindex="0" aria-label="Mês"></div></div>
   <div class="pe"><button type="button" id="roda-hoje">Mês atual</button><button type="button" class="sim" id="roda-ok">OK</button></div></dialog>
 <script>
 // aberto pelo programa do PC (127.0.0.1) = com botao; pelo link publico = so leitura
@@ -238,7 +238,7 @@ const seletor=escolheu=>{
     const perto=l.reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a);cm.encher(l.map(x=>({v:x,t:NOMES[x-1]})),perto);};
   const ca=coluna(document.getElementById("roda-ano"),ano=>{if(ano!==anoCheio)doAno(ano,cm.valor());});
   const abrir=()=>{const [m,a]=mesVisto.split("/"),anos=[...new Set(lista.map(x=>x.slice(3)))].sort();roda.showModal();
-    ca.encher(anos.map(x=>({v:x,t:x})),a);doAno(a,m);document.getElementById("roda-mes").focus();};
+    ca.encher(anos.map(x=>({v:x,t:x})),a);doAno(a,m);document.getElementById("roda-ano").focus();};
   const fechar=v=>{roda.close();escolheu(v);};
   const ok=()=>{const a=ca.valor();if(a!==anoCheio)doAno(a,cm.valor());fechar(cm.valor()+"/"+a);};
   document.getElementById("mes").addEventListener("click",abrir);
