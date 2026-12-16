@@ -107,59 +107,128 @@ dd{margin:0;font-weight:700;white-space:nowrap;overflow:hidden}
  .outros{margin-top:1.8vh;padding-top:1.4vh}.outros dt{font-size:clamp(12px,1.6vh,15px)}.outros dd{font-size:clamp(14px,2.1vh,20px)}
  .prox{display:block;margin-top:1.4vh;padding-top:1.2vh;border-top:1px solid rgba(255,255,255,.18);font-size:clamp(12px,1.6vh,15px);color:#bcd3ff;font-weight:600}.prox b{display:block;color:#fff;font-size:clamp(15px,2.1vh,20px);font-weight:800}
 }
+
+/* ---- novo: meses, hora por marca e botao ---- */
+.mes{font:800 20px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 10px;min-height:40px;max-width:100%;cursor:pointer}
+.mes option{background:#202026;color:#fff}
+.todas,.at button{font:700 14px Inter,system-ui,sans-serif;color:#fff;border:0;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.todas{background:#3b6cf0;padding:10px 14px;min-height:42px}.todas:hover{background:#4f7cf5}
+.at{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;min-height:34px;font-size:13px;font-weight:600;color:var(--mute)}
+.at button{background:var(--card2);padding:6px 12px;min-height:34px;font-size:13px;flex:none}.at button:hover{background:#3a3a44}
+.at button:disabled,.todas:disabled{opacity:.45;cursor:default}
+.mes:focus-visible,.todas:focus-visible,.at button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.at .velho{color:#f5b544}.at .erro{color:var(--bad)}.at .certo{color:var(--ok)}
+.at svg,.todas svg{width:15px;height:15px;flex:none}.gira svg{animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+.fech{font-size:13px;font-weight:700;color:#bcd3ff}
+.sem-botao .todas,.sem-botao .at button,.fechado .todas,.fechado .at button{display:none}
+@media(max-width:1000px){.todas,.at button{display:none}.wrap{position:relative}.upd{position:absolute;top:max(8px,env(safe-area-inset-top));right:14px;margin:0;padding:0;border:0;background:none}.upd .k,.fech{display:none}.mes{font-size:15px;padding:4px 8px;min-height:38px;background:#1d3a8a;border-color:#3b6cf0}.at{margin-top:.8vh;min-height:0;font-size:clamp(11px,1.7vh,14px)}}
+@media(min-width:1001px){.upd>div{width:100%}.mes,.todas{width:100%}.mes{font-size:16px}.todas{margin-top:12px}.fech{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.gira svg{animation:none}}
+.at{margin-top:10px}.at .dir{display:flex;align-items:center;gap:6px;white-space:nowrap}.at>span:first-child{white-space:nowrap}
+.at button{background:none;padding:0;width:34px;height:34px;color:var(--mute)}.at button:hover:not(:disabled){background:var(--card2);color:#fff}
+.at svg{width:17px;height:17px}.at button.gira,.at button.feito{opacity:1;color:#fff}.at button.feito{color:var(--ok)}
+.nome{display:none}
+.duo{display:flex;justify-content:space-between;gap:12px;margin:clamp(4px,.8vh,10px) 0 clamp(10px,1.8vh,18px)}.duo>div{display:flex;flex-direction:column;gap:1px}.duo>div:last-child{text-align:right}
+.duo div>b{font-size:clamp(15px,2.3vh,23px);font-weight:700;line-height:1.25;white-space:nowrap}
+@media(max-width:1000px){.card{position:relative}.at{position:absolute;top:clamp(14px,2.2vh,22px);right:16px;margin:0!important;height:30px}}
+@media(min-width:1001px){.upd{background:none;border:0;padding:0}.mes{background:var(--card);border-color:var(--line)}.todas{background:var(--card2)}.todas:hover{background:#3a3a44}}
+@media(max-width:1000px){.at button{display:none}}
+/* visual B: sem caixas, cor de marca so na etiqueta e na barra, ponto colorido = dentro/fora da meta */
+.b .card{border-top:0}.b .pct{color:var(--ink)}
+.b .kpi{background:none;border:0;border-radius:0;padding-left:0;padding-right:0}
+.b .kpis{column-gap:24px;row-gap:0}.b .kpi{border-top:1px solid var(--line)}
+.b .row.sub{border-top:0;margin-top:0}
+.b .kpi:not(.wide) .lbl::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--st);margin-left:7px;vertical-align:1px}
+.b .outros{margin-top:0}.b .outros dd.bad{color:var(--ink)}
+@media(min-width:1001px){.b .wrap{grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;row-gap:clamp(12px,2vh,22px)}.b h1{margin:0;align-self:center;font-size:clamp(26px,4vh,40px)}
+.b .upd{grid-column:2;grid-row:1;justify-self:end;align-self:center}.b .upd>div{display:flex;gap:10px;align-items:center}.b .mes{width:150px}.b .todas{width:auto;margin:0;padding:10px 18px}.b .fech{margin:0;order:-1}
+.b .grid{grid-column:1/3;grid-row:2}}
+@media(max-width:1000px){.b .mes{background:var(--card);border-color:var(--line)}}
+.conf{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px;width:min(340px,calc(100vw - 32px))}.conf::backdrop{background:rgba(0,0,0,.6)}
+.conf h2{font-size:18px;line-height:1.3;margin:0 0 6px}.conf p{margin:0 0 20px;color:var(--mute);font-size:14px;font-weight:600}.conf div{display:flex;justify-content:flex-end;gap:10px}
+.conf button{font:700 14px Inter,system-ui,sans-serif;color:#fff;background:var(--card2);border:0;border-radius:10px;min-height:42px;padding:0 18px;cursor:pointer}.conf button.sim{background:#3b6cf0}.conf button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 </style>
 </head>
-<body>
+<body class="b sem-botao">
 <div class="wrap">
-  <h1 id="titulo">Metas do mês</h1>
-  <div class="upd"><span class="dot"></span><div><div class="k">Última atualização</div><div class="v" id="upd"></div><div class="prox" id="prox"></div></div></div>
+  <h1 id="titulo">Metas</h1>
+  <div class="upd"><div><select class="mes" id="mes" aria-label="Mês"></select>
+    <button class="todas" id="todas" type="button"></button></div></div>
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
   <div class="dots" id="dots"></div>
   <p class="hint">Arraste para o lado para ver as outras marcas</p>
 </div>
+<dialog class="conf" id="conf" aria-labelledby="conf-t"><h2 id="conf-t"></h2><p id="conf-p"></p><div><button type="button" id="conf-nao">Cancelar</button><button type="button" class="sim" id="conf-sim">Atualizar</button></div></dialog>
 <script>
-/*DADOS-INICIO*/
-const DADOS_PADRAO = {"mes": "Dezembro", "atualizado": "11/12/2026", "hora": "22:28", "diaUtil": 9, "diasUteis": 23, "marcas": [{"tag": "IM / DK", "nome": "Integralmedica · Darkness", "cor": "#e6282d", "meta": 1423373.67, "faturado": 627008.7, "vendido": 663440.7, "metaDiaAcum": 556972.31, "prazoMeta": 50, "prazo": 57, "descMeta": 45, "desc": 58.75, "posit": 37, "positMeta": 91, "positBase": 189, "novos": 1, "novosMeta": 5, "devol": 8079.48, "ruptura": 16389.64, "bonifTrade": 0}, {"tag": "NFY", "nome": "Nutrify", "cor": "#28aa5a", "meta": 118688.35, "faturado": 42732.73, "vendido": 48738.93, "metaDiaAcum": 46443.27, "prazoMeta": 50, "prazo": 47, "descMeta": 45, "desc": 52.56, "posit": 11, "positMeta": 38, "positBase": 80, "novos": 0, "novosMeta": 2, "devol": 2806.0, "ruptura": 99, "bonifTrade": 216.0}, {"tag": "ON", "nome": "Optimum Nutrition", "cor": "#ebaa1e", "meta": 9786.46, "faturado": 0, "vendido": 21576.3, "metaDiaAcum": 3829.48, "prazoMeta": 50, "prazo": 0, "descMeta": 45, "desc": 48.59, "posit": 3, "positMeta": 29, "positBase": 60, "novos": 0, "novosMeta": 2, "devol": 50.44, "ruptura": 0, "bonifTrade": 0}]};
-/*DADOS-FIM*/
-const iniciar = DADOS => {
+// aberto pelo programa do PC (127.0.0.1) = com botao; pelo link publico = so leitura
+const LOCAL=location.hostname==="127.0.0.1";
+let DADOS=null, ESTADO={}, ocupado=false, mesVisto="", mesAtual="";
+const passageiro={}; // avisos que somem sozinhos (quanto mudou)
+const SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-.6 4"/><path d="M20 4v7h-7"/></svg>';
+const hm=d=>d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+const quando=d=>{const n=new Date(),z=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()),dd=Math.round((z(n)-z(d))/864e5);
+  return (dd<=0?"Hoje":dd===1?"Ontem":d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}))+", "+hm(d);};
+const VISTO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>';
+const PAUSA=10*60000;
+// esquerda: sempre a hora do numero. direita: no maximo um aviso curto + o botao
+const linhaAt=m=>{
+  const em=new Date(m.em);
+  if(mesVisto!==mesAtual)return `<div class="at"><span>${m.fechado?"Fechado em "+em.toLocaleDateString("pt-BR"):"Ainda não fechado"}</span></div>`;
+  const s=ESTADO[m.chave]||{}, p=passageiro[m.chave], cedo=Date.now()-em<PAUSA, ate=s.ate?new Date(s.ate):null, espera=ate&&ate>Date.now();
+  let t="",c="",dica="Atualizar "+m.nome,off=ocupado||cedo||espera||s.tipo==="trava";
+  if(s.tipo==="ativo"){t="Atualizando";}
+  else if(s.tipo==="fila"){t="Na fila";}
+  else if(s.tipo==="senha"){t="Senha recusada";c="erro";dica="Confira a senha no Webtrade e tente de novo";}
+  else if(s.tipo==="trava"){t="Troque a senha no PC";c="erro";dica="Travado para não bloquear a conta";}
+  else if(s.tipo==="fora"&&espera){t="Webtrade fora do ar";c="velho";dica="Tente de novo às "+hm(ate);}
+  else if(s.tipo==="diario"){t="Não atualizou";c="erro";dica="O Relatório Diário está em uso. Tente quando ele terminar";}
+  else if(s.tipo==="outra"){t="Não atualizou";c="erro";dica="Tentar de novo";}
+  else if(s.tipo==="semprograma"){t="Não atualizou";c="erro";dica="Feche o painel e abra de novo";}
+  else if(p){t=p.t;c=p.c;}
+  else if(s.tipo==="link"){t="Link não atualizado";c="velho";dica="Aqui está certo, mas o link do celular ficou com o número anterior";}
+  else if(m.mes!==mesAtual){t="Dados de "+m.mes;c="velho";}
+  if(cedo&&!c)dica="Disponível às "+hm(new Date(+em+PAUSA));
+  const feito=p&&s.tipo!=="ativo";
+  return `<div class="at"><span>${quando(em)}</span><span class="dir"><span class="${c}" role="status">${t}</span><button type="button" data-at="${m.chave}" class="${s.tipo==="ativo"?"gira":""} ${feito?"feito":""}" ${off?"disabled":""} title="${dica}" aria-label="${dica}">${feito?VISTO:SETA}</button></span></div>`;};
+// marcas do mes escolhido: o mes atual usa a ultima leitura; mes passado usa o arquivo
+const doMes=()=>mesVisto===mesAtual?DADOS.marcas:DADOS.marcas.map(m=>{const f=(DADOS.arquivo[mesVisto]||{})[m.chave];return f?{...f,cor:m.cor,tag:m.tag,fechado:1}:m.mes===mesVisto?m:null;}).filter(Boolean);
+const ordem=s=>{const [m,a]=s.split("/");return a+m;};
+const meses=()=>{const s=document.getElementById("mes");
+  const hoje=new Date(),calend=String(hoje.getMonth()+1).padStart(2,"0")+"/"+hoje.getFullYear();
+  // o "mes atual" e o da leitura mais nova (ate alguem atualizar em janeiro, o painel continua em dezembro)
+  const novo=DADOS.marcas.map(m=>m.mes).sort((a,b)=>ordem(b).localeCompare(ordem(a)))[0];
+  if(!mesVisto||mesVisto===mesAtual)mesVisto=novo;mesAtual=novo;
+  const l=[...new Set([novo,...Object.keys(DADOS.arquivo||{})])].sort((a,b)=>ordem(b).localeCompare(ordem(a)));
+  s.innerHTML=l.map(x=>`<option value="${x}">${x}${x===novo?"":" ✓"}</option>`).join("");s.value=mesVisto;};
+const iniciar = () => {
+meses();
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const pc = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const st = (atual, meta) => atual <= meta ? "var(--ok)" : "var(--bad)";
-document.getElementById("titulo").textContent = "Metas de " + DADOS.mes;
-document.getElementById("upd").textContent = DADOS.atualizado + (DADOS.hora ? " às " + DADOS.hora : "");
-// proxima atualizacao automatica: seg a sex, 12h, 15h e 19h (horario de Brasilia, o mesmo do agendamento)
-const HORAS=[12,15,19], SEM=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
-const proxima=()=>{const ag=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
-  for(let d=0;d<8;d++){const dia=new Date(ag);dia.setDate(ag.getDate()+d);const ds=dia.getDay();if(ds===0||ds===6)continue;
-    for(const h of HORAS){if(d>0||ag.getHours()<h){const q=d===0?"hoje":d===1?"amanhã":SEM[ds];return `${q} às ${h}h`;}}}
-  return "";};
-const mostrarProx=()=>{const p=proxima();document.getElementById("prox").innerHTML=p?`Próxima atualização<b>${p}</b>`:"";};
-mostrarProx();setInterval(mostrarProx,60000);
-const restantes = Math.max(DADOS.diasUteis - DADOS.diaUtil + 1, 1);
-document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
+const desenhar=()=>{document.getElementById("grid").innerHTML = doMes().map(m => {
   const vend = m.vendido||0;
   const p = m.meta ? vend/m.meta*100 : 0;
   const pf = m.meta ? m.faturado/m.meta*100 : 0;
-  const falta = Math.max(m.meta - m.faturado, 0);
   const aFat = Math.max(vend - m.faturado, 0);
   const pFalta = Math.max(m.positMeta - m.posit, 0);
   return `<section class="card" style="--c:${esc(m.cor)}">
     <div class="top"><span class="tag">${esc(m.tag)}</span><span class="nome">${esc(m.nome)}</span></div>
+    ${linhaAt(m)}
     <div class="big"><div class="lbl">Atingido</div><div class="pct">${pc(p)}</div></div>
     <div class="bar"><i class="v" style="width:${Math.min(p,100)}%"></i><i class="f" style="width:${Math.min(pf,100)}%"></i></div>
-    <div class="legend"><span><b class="sw v"></b>Vendido <strong>${brl(vend)}</strong></span><span>Meta ${brl(m.meta)}</span></div>
+    <div class="duo"><div><span class="lbl"><b class="sw v"></b>Vendido</span><b>${brl(vend)}</b></div><div><span class="lbl">Meta</span><b>${brl(m.meta)}</b></div></div>
     <div class="kpis">
       <div class="kpi wide fatbox">
-        <div class="row"><span class="lbl"><b class="sw f"></b>Faturado · ${pc(pf)}</span><span class="n">${brl(m.faturado)}</span></div>
-        <div class="row"><span class="lbl">Falta faturar</span><span class="n">${brl(falta)}</span></div>
-        <div class="row sub"><span>Aguardando faturamento</span><span>${brl(aFat)}</span></div>
+        <div class="row"><span class="lbl">Pendente</span><span class="n">${brl(aFat)}</span></div>
+        <div class="row"><span class="lbl">Saldo</span><span class="n">${brl(Math.max(m.meta-vend,0))}</span></div>
+        <div class="row sub"><span><b class="sw f"></b>Faturado · ${pc(pf)}</span><span>${brl(m.faturado)}</span></div>
       </div>
-      <div class="kpi" style="--st:${st(m.prazo,m.prazoMeta)}"><div class="lbl">Prazo atual</div><div class="n">${m.prazo} dias</div><div class="m">Meta ${m.prazoMeta} dias</div></div>
-      <div class="kpi" style="--st:${st(m.desc,m.descMeta)}"><div class="lbl">Desconto atual</div><div class="n">${pc(m.desc)}</div><div class="m">Meta ${pc(m.descMeta)}</div></div>
-      <div class="kpi" style="--st:${m.posit>=m.positMeta?'var(--ok)':'var(--bad)'}"><div class="lbl">Positivação</div><div class="n">${m.posit} / ${m.positMeta}</div><div class="m">Falta ${pFalta} · base ${m.positBase}</div></div>
-      <div class="kpi" style="--st:${m.novos>=m.novosMeta?'var(--ok)':'var(--bad)'}"><div class="lbl">Novos clientes</div><div class="n">${m.novos} / ${m.novosMeta}</div><div class="m">Falta ${Math.max(m.novosMeta-m.novos,0)}</div></div>
+      <div class="kpi" style="--st:${st(m.prazo,m.prazoMeta)}"><div class="lbl">Prazo</div><div class="n">${m.prazo} dias</div><div class="m">Meta ${m.prazoMeta} dias</div></div>
+      <div class="kpi" style="--st:${st(m.desc,m.descMeta)}"><div class="lbl">Desconto</div><div class="n">${pc(m.desc)}</div><div class="m">Meta ${pc(m.descMeta)}</div></div>
+      <div class="kpi" style="--st:${m.posit>=m.positMeta?'var(--ok)':'var(--bad)'}"><div class="lbl">Positivação</div><div class="n">${m.posit} / ${m.positMeta}</div><div class="m dup">Falta ${pFalta}</div></div>
+      <div class="kpi" style="--st:${m.novos>=m.novosMeta?'var(--ok)':'var(--bad)'}"><div class="lbl">Novos clientes</div><div class="n">${m.novos} / ${m.novosMeta}</div><div class="m dup">Falta ${Math.max(m.novosMeta-m.novos,0)}</div></div>
     </div>
     <dl class="outros">
       <div><dt>Devoluções</dt><dd class="${m.devol>0?'bad':''}">${brl(m.devol)}</dd></div>
@@ -168,7 +237,10 @@ document.getElementById("grid").innerHTML = DADOS.marcas.map(m => {
     </dl>
   </section>`;
 }).join("");
-const grid=document.getElementById("grid"), cards=[...grid.children];
+ const t=document.getElementById("todas");t.innerHTML=SETA+"Atualizar todas";t.disabled=ocupado;
+ document.body.classList.toggle("fechado",mesVisto!==mesAtual);};
+desenhar();
+const grid=document.getElementById("grid"), cards=grid.children;
 const tabs=document.getElementById("tabs"), dots=document.getElementById("dots");
 tabs.innerHTML=DADOS.marcas.map((m,i)=>`<button type="button" data-i="${i}" style="--c:${esc(m.cor)}">${esc(m.tag)}</button>`).join("");
 dots.innerHTML=DADOS.marcas.map(()=>"<i></i>").join("");
@@ -181,10 +253,37 @@ const caberCada=els=>{els.forEach(e=>e.style.fontSize="");let t=parseFloat(getCo
 const ajustar=()=>{document.querySelectorAll(".fatbox .row:not(.sub)").forEach(r=>caber(r,[r.querySelector(".n")]));document.querySelectorAll(".outros").forEach(o=>caberCada([...o.querySelectorAll("dd")]));};
 ajustar();addEventListener("resize",ajustar);if(document.fonts)document.fonts.ready.then(ajustar);
 marcar(0);
+const redes=()=>{meses();desenhar();ajustar();};
+document.getElementById("mes").addEventListener("change",e=>{mesVisto=e.target.value;redes();});
+setInterval(redes,60000); // "Hoje" vira "Ontem", a pausa termina
+if(!LOCAL)return;
+
+document.body.classList.remove("sem-botao");ajustar();
+let relogio=null;
+const receber=r=>{const antes=ESTADO;DADOS=r.dados;ESTADO=r.estado;ocupado=r.ocupado;
+  for(const m of DADOS.marcas){const a=(antes[m.chave]||{}).tipo,s=ESTADO[m.chave]||{};
+    if((a==="ativo"||a==="fila")&&(s.tipo==="ok"||s.tipo==="link")&&!passageiro[m.chave]){const d=s.dif,p=passageiro[m.chave]=d?{t:(d>0?"+":"-")+brl(Math.abs(d)),c:"certo"}:{t:d===0?"Sem mudança":"",c:""};
+      setTimeout(()=>{if(passageiro[m.chave]===p){delete passageiro[m.chave];redes();}},6000);}}
+  redes();clearTimeout(relogio);relogio=setTimeout(perguntar,ocupado?700:20000);};
+const perguntar=()=>fetch("/estado",{cache:"no-store"}).then(r=>r.json()).then(receber,()=>{clearTimeout(relogio);relogio=setTimeout(perguntar,ocupado?3000:20000);});
+const pedir=chaves=>{if(ocupado||!chaves.length)return;ocupado=true;chaves.forEach(k=>{ESTADO[k]={tipo:"fila"};delete passageiro[k];});redes();
+  fetch("/atualizar",{method:"POST",headers:{"Content-Type":"application/json","X-Painel":"1"},body:JSON.stringify({chaves})}).then(r=>r.ok?r.json():Promise.reject()).then(receber,()=>{ocupado=false;chaves.forEach(k=>ESTADO[k]={tipo:"semprograma"});redes();});};
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(b&&!b.disabled)pedir([b.dataset.at]);});
+// confirma antes: so entram na conta as marcas que vao mesmo ser lidas
+const livres=()=>DADOS.marcas.filter(m=>{const s=ESTADO[m.chave]||{};return Date.now()-new Date(m.em)>=PAUSA&&!["senha","trava"].includes(s.tipo)&&!(s.ate&&new Date(s.ate)>Date.now());});
+const conf=document.getElementById("conf");
+document.getElementById("todas").addEventListener("click",()=>{if(ocupado)return;const l=livres(),n=l.length;
+  document.getElementById("conf-t").textContent=n===3?"Atualizar as 3 marcas?":n?`Atualizar ${l.map(m=>m.tag).join(" e ")}?`:"Nada para atualizar agora";
+  document.getElementById("conf-p").textContent=n?`${n} ${n>1?"acessos":"acesso"} ao Webtrade`:"Tente de novo em alguns minutos";
+  document.getElementById("conf-sim").hidden=!n;document.getElementById("conf-nao").textContent=n?"Cancelar":"Fechar";conf.showModal();});
+document.getElementById("conf-nao").onclick=()=>conf.close();
+document.getElementById("conf-sim").onclick=()=>{conf.close();pedir(livres().map(m=>m.chave));};
+conf.addEventListener("click",e=>{if(e.target===conf)conf.close();});
+relogio=setTimeout(perguntar,ocupado?700:20000);
 };
-const ctl=new AbortController();setTimeout(()=>ctl.abort(),5000);
-fetch("dados.json?t="+Date.now(),{cache:"no-store",signal:ctl.signal})
-  .then(r=>r.ok?r.json():Promise.reject()).then(d=>d,()=>DADOS_PADRAO).then(iniciar);
+fetch(LOCAL?"/estado":"dados.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject())
+  .then(r=>{if(LOCAL){DADOS=r.dados;ESTADO=r.estado;ocupado=r.ocupado;}else DADOS=r;iniciar();})
+  .catch(()=>{document.getElementById("grid").innerHTML='<p class="lbl">Não carregou. Feche e abra de novo.</p>';});
 </script>
 </body>
 </html>
