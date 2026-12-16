@@ -110,7 +110,6 @@ dd{margin:0;font-weight:700;white-space:nowrap;overflow:hidden}
 
 /* ---- novo: meses, hora por marca e botao ---- */
 .mes{font:800 20px Inter,system-ui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:7px 10px;min-height:40px;max-width:100%;cursor:pointer}
-.mes option{background:#202026;color:#fff}
 .at button{font:700 14px Inter,system-ui,sans-serif;color:#fff;border:0;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
 .at{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;min-height:34px;font-size:13px;font-weight:600;color:var(--mute)}
 .at button{background:var(--card2);padding:6px 12px;min-height:34px;font-size:13px;flex:none}.at button:hover{background:#3a3a44}
@@ -144,17 +143,28 @@ dd{margin:0;font-weight:700;white-space:nowrap;overflow:hidden}
 .b .upd{grid-column:2;grid-row:1;justify-self:end;align-self:center}.b .upd>div{display:flex;gap:10px;align-items:center}.b .mes{width:150px}.b .fech{margin:0;order:-1}
 .b .grid{grid-column:1/3;grid-row:2}}
 @media(max-width:1000px){.b .mes{background:var(--card);border-color:var(--line)}}
+.mes{display:inline-flex;align-items:center;justify-content:space-between;gap:8px}.mes svg{width:16px;height:16px;flex:none;color:var(--mute)}
+.roda{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:16px;width:min(330px,calc(100vw - 32px))}.roda::backdrop{background:rgba(0,0,0,.6)}
+.roda .cols{position:relative;display:grid;grid-template-columns:1.4fr 1fr;height:220px}.roda .cols::before{content:"";position:absolute;left:0;right:0;top:88px;height:44px;background:var(--card2);border-radius:12px}
+.roda .col{position:relative;height:220px;padding:88px 0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:0;-webkit-mask:linear-gradient(transparent,#000 40%,#000 60%,transparent);mask:linear-gradient(transparent,#000 40%,#000 60%,transparent)}.roda .col::-webkit-scrollbar{display:none}
+.roda .col div{height:44px;line-height:44px;text-align:center;font-size:19px;font-weight:600;color:var(--mute);scroll-snap-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}.roda .col div.on{color:#fff;font-weight:800}
+.roda .col:focus-visible div.on{text-decoration:underline;text-underline-offset:6px}
+.roda .pe{display:flex;gap:10px;margin-top:14px}.roda .pe button{flex:1;font:700 15px Inter,system-ui,sans-serif;color:#fff;background:var(--card2);border:0;border-radius:12px;min-height:46px;cursor:pointer}.roda .pe button.sim{background:#3b6cf0}.roda .pe button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.card.vazio{min-height:180px}.card.vazio p{margin:auto;color:var(--mute);font-weight:600}
 </style>
 </head>
 <body class="b sem-botao">
 <div class="wrap">
   <h1 id="titulo">Metas</h1>
-  <div class="upd"><div><select class="mes" id="mes" aria-label="Mês"></select></div></div>
+  <div class="upd"><div><button type="button" class="mes" id="mes" aria-haspopup="dialog" title="Escolher o mês"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
   <div class="dots" id="dots"></div>
   <p class="hint">Arraste para o lado para ver as outras marcas</p>
 </div>
+<dialog class="roda" id="roda" aria-label="Escolher o mês">
+  <div class="cols"><div class="col" id="roda-mes" role="listbox" tabindex="0" aria-label="Mês"></div><div class="col" id="roda-ano" role="listbox" tabindex="0" aria-label="Ano"></div></div>
+  <div class="pe"><button type="button" id="roda-hoje">Mês atual</button><button type="button" class="sim" id="roda-ok">OK</button></div></dialog>
 <script>
 // aberto pelo programa do PC (127.0.0.1) = com botao; pelo link publico = so leitura
 const LOCAL=location.hostname==="127.0.0.1";
@@ -169,7 +179,7 @@ const PAUSA=10*60000;
 // esquerda: sempre a hora do numero. direita: no maximo um aviso curto + o botao
 const linhaAt=m=>{
   const em=new Date(m.em);
-  if(mesVisto!==mesAtual)return `<div class="at"><span>${m.fechado?"Fechado em "+em.toLocaleDateString("pt-BR"):"Ainda não fechado"}</span></div>`;
+  if(mesVisto!==mesAtual)return `<div class="at"><span>${m.fechado?"Conferido em "+em.toLocaleDateString("pt-BR"):"Ainda não fechado"}</span></div>`;
   const s=ESTADO[m.chave]||{}, p=passageiro[m.chave], cedo=Date.now()-em<PAUSA, ate=s.ate?new Date(s.ate):null, espera=ate&&ate>Date.now();
   let t="",c="",dica="Atualizar "+m.nome,off=ocupado||cedo||espera||s.tipo==="trava";
   if(s.tipo==="ativo"){t="Atualizando";}
@@ -187,15 +197,44 @@ const linhaAt=m=>{
   const feito=p&&s.tipo!=="ativo";
   return `<div class="at"><span>${quando(em)}</span><span class="dir"><span class="${c}" role="status">${t}</span><button type="button" data-at="${m.chave}" class="${s.tipo==="ativo"?"gira":""} ${feito?"feito":""}" ${off?"disabled":""} title="${dica}" aria-label="${dica}">${feito?VISTO:SETA}</button></span></div>`;};
 // marcas do mes escolhido: o mes atual usa a ultima leitura; mes passado usa o arquivo
-const doMes=()=>mesVisto===mesAtual?DADOS.marcas:DADOS.marcas.map(m=>{const f=(DADOS.arquivo[mesVisto]||{})[m.chave];return f?{...f,cor:m.cor,tag:m.tag,fechado:1}:m.mes===mesVisto?m:null;}).filter(Boolean);
+const doMes=()=>mesVisto===mesAtual?DADOS.marcas:DADOS.marcas.map(m=>{const f=(DADOS.arquivo[mesVisto]||{})[m.chave];return f?{...f,cor:m.cor,tag:m.tag,fechado:1}:m.mes===mesVisto?m:{...m,vazio:1};});
 const ordem=s=>{const [m,a]=s.split("/");return a+m;};
-const meses=()=>{const s=document.getElementById("mes");
-  const hoje=new Date(),calend=String(hoje.getMonth()+1).padStart(2,"0")+"/"+hoje.getFullYear();
+let lista=[]; // meses que o painel tem, do mais novo para o mais antigo
+const meses=()=>{
   // o "mes atual" e o da leitura mais nova (ate alguem atualizar em janeiro, o painel continua em dezembro)
   const novo=DADOS.marcas.map(m=>m.mes).sort((a,b)=>ordem(b).localeCompare(ordem(a)))[0];
   if(!mesVisto||mesVisto===mesAtual)mesVisto=novo;mesAtual=novo;
-  const l=[...new Set([novo,...Object.keys(DADOS.arquivo||{})])].sort((a,b)=>ordem(b).localeCompare(ordem(a)));
-  s.innerHTML=l.map(x=>`<option value="${x}">${x}${x!==novo&&DADOS.marcas.every(m=>(DADOS.arquivo[x]||{})[m.chave])?" ✓":""}</option>`).join("");s.value=mesVisto;};
+  lista=[...new Set([novo,...Object.keys(DADOS.arquivo||{})])].sort((a,b)=>ordem(b).localeCompare(ordem(a)));
+  document.getElementById("mes").firstElementChild.textContent=mesVisto;};
+// coluna que rola e para no item do meio, como a data do iPhone
+const coluna=(el,mudou)=>{
+  const ALT=44;let itens=[],alvo=null,t,resto=0;
+  const i=()=>alvo??Math.min(Math.max(Math.round(el.scrollTop/ALT),0),itens.length-1);
+  const pintar=()=>[...el.children].forEach((c,n)=>{c.classList.toggle("on",n===i());c.setAttribute("aria-selected",n===i());});
+  const ir=(n,suave)=>{alvo=Math.min(Math.max(n,0),itens.length-1);pintar();el.scrollTo({top:alvo*ALT,behavior:suave?"smooth":"instant"});clearTimeout(t);t=setTimeout(parou,suave?260:0);};
+  const parou=()=>{if(alvo!==null&&Math.abs(el.scrollTop-alvo*ALT)>1)el.scrollTo({top:alvo*ALT,behavior:"instant"});const n=i();alvo=null;pintar();mudou&&mudou(itens[n].v);};
+  el.addEventListener("scroll",()=>{if(alvo!==null)return;pintar();clearTimeout(t);t=setTimeout(parou,130);},{passive:true});
+  el.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"){alvo=null;clearTimeout(t);}});
+  el.addEventListener("wheel",e=>{e.preventDefault();resto+=e.deltaY;if(Math.abs(resto)<40)return;const s=Math.sign(resto);resto=0;ir(i()+s,true);},{passive:false});
+  el.addEventListener("click",e=>{const n=[...el.children].indexOf(e.target.closest("[role=option]"));if(n>=0)ir(n,true);});
+  el.addEventListener("keydown",e=>{const s={ArrowDown:1,ArrowUp:-1}[e.key];if(s){e.preventDefault();ir(i()+s,true);}});
+  return {encher(l,v){itens=l;el.innerHTML=l.map(x=>`<div role="option">${x.t}</div>`).join("");ir(Math.max(l.findIndex(x=>x.v===v),0));},valor:()=>itens[i()].v};};
+const NOMES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const seletor=escolheu=>{
+  const roda=document.getElementById("roda");let anoCheio="";
+  const cm=coluna(document.getElementById("roda-mes"));
+  const doAno=(ano,m)=>{anoCheio=ano;const l=lista.filter(x=>x.endsWith(ano)).map(x=>x.slice(0,2)).sort();
+    const perto=l.reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a);cm.encher(l.map(x=>({v:x,t:NOMES[x-1]})),perto);};
+  const ca=coluna(document.getElementById("roda-ano"),ano=>{if(ano!==anoCheio)doAno(ano,cm.valor());});
+  const abrir=()=>{const [m,a]=mesVisto.split("/"),anos=[...new Set(lista.map(x=>x.slice(3)))].sort();roda.showModal();
+    ca.encher(anos.map(x=>({v:x,t:x})),a);doAno(a,m);document.getElementById("roda-mes").focus();};
+  const fechar=v=>{roda.close();escolheu(v);};
+  const ok=()=>{const a=ca.valor();if(a!==anoCheio)doAno(a,cm.valor());fechar(cm.valor()+"/"+a);};
+  document.getElementById("mes").addEventListener("click",abrir);
+  document.getElementById("roda-ok").onclick=ok;
+  document.getElementById("roda-hoje").onclick=()=>fechar(mesAtual);
+  roda.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.getAttribute("role")==="listbox"){e.preventDefault();ok();}if(/^Arrow/.test(e.key))e.stopPropagation();});
+  roda.addEventListener("click",e=>{if(e.target===roda)roda.close();});};
 const iniciar = () => {
 meses();
 const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -203,6 +242,7 @@ const pc = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractio
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const st = (atual, meta) => atual <= meta ? "var(--ok)" : "var(--bad)";
 const desenhar=()=>{document.getElementById("grid").innerHTML = doMes().map(m => {
+  if(m.vazio)return `<section class="card vazio" style="--c:${esc(m.cor)}"><div class="top"><span class="tag">${esc(m.tag)}</span></div><p>Sem dados neste mês</p></section>`;
   const vend = m.vendido||0;
   const p = m.meta ? vend/m.meta*100 : 0;
   const pf = m.meta ? m.faturado/m.meta*100 : 0;
@@ -248,7 +288,7 @@ const ajustar=()=>{document.querySelectorAll(".fatbox .row:not(.sub)").forEach(r
 ajustar();addEventListener("resize",ajustar);if(document.fonts)document.fonts.ready.then(ajustar);
 marcar(0);
 const redes=()=>{meses();desenhar();ajustar();};
-document.getElementById("mes").addEventListener("change",e=>{mesVisto=e.target.value;redes();});
+seletor(v=>{mesVisto=v;redes();});
 setInterval(redes,60000); // "Hoje" vira "Ontem", a pausa termina
 if(!LOCAL)return;
 
