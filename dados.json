@@ -1,7 +1,7 @@
 {
   "mes": "Dezembro",
   "atualizado": "16/12/2026",
-  "hora": "18:35",
+  "hora": "19:00",
   "diaUtil": 12,
   "diasUteis": 23,
   "marcas": [
@@ -26,7 +26,7 @@
       "ruptura": 17848.24,
       "bonifTrade": 0.0,
       "chave": "integralmedica",
-      "em": "2026-12-16T18:35:01-03:00",
+      "em": "2026-12-16T19:00:19-03:00",
       "mes": "12/2026"
     },
     {
@@ -50,7 +50,7 @@
       "ruptura": 99.0,
       "bonifTrade": 216.0,
       "chave": "nutrify",
-      "em": "2026-12-16T15:01:00-03:00",
+      "em": "2026-12-16T19:00:35-03:00",
       "mes": "12/2026"
     },
     {
@@ -74,9 +74,84 @@
       "ruptura": 0.0,
       "bonifTrade": 0.0,
       "chave": "glanbia",
-      "em": "2026-12-16T15:01:00-03:00",
+      "em": "2026-12-16T19:00:51-03:00",
       "mes": "12/2026"
     }
   ],
-  "arquivo": {}
+  "arquivo": {
+    "11/2026": {
+      "integralmedica": {
+        "tag": "IM / DK",
+        "nome": "Integralmedica · Darkness",
+        "cor": "#e6282d",
+        "meta": 1543157.63,
+        "faturado": 1097294.92,
+        "vendido": 1097294.92,
+        "metaDiaAcum": 1543157.63,
+        "prazoMeta": 50,
+        "prazo": 52,
+        "descMeta": 45.0,
+        "desc": 58.25,
+        "posit": 59,
+        "positMeta": 89,
+        "positBase": 186,
+        "novos": 2,
+        "novosMeta": 5,
+        "devol": 837.8,
+        "ruptura": 17924.64,
+        "bonifTrade": 0.0,
+        "chave": "integralmedica",
+        "em": "2026-12-16T19:00:19-03:00",
+        "mes": "11/2026"
+      },
+      "nutrify": {
+        "tag": "NFY",
+        "nome": "Nutrify",
+        "cor": "#28aa5a",
+        "meta": 87526.37,
+        "faturado": 93078.92,
+        "vendido": 93078.92,
+        "metaDiaAcum": 87526.37,
+        "prazoMeta": 50,
+        "prazo": 46,
+        "descMeta": 45.0,
+        "desc": 53.84,
+        "posit": 19,
+        "positMeta": 37,
+        "positBase": 78,
+        "novos": 0,
+        "novosMeta": 2,
+        "devol": 0.0,
+        "ruptura": 290.72,
+        "bonifTrade": 616.6,
+        "chave": "nutrify",
+        "em": "2026-12-16T19:00:35-03:00",
+        "mes": "11/2026"
+      },
+      "glanbia": {
+        "tag": "ON",
+        "nome": "Optimum Nutrition",
+        "cor": "#d4a63a",
+        "meta": 12029.63,
+        "faturado": 12170.84,
+        "vendido": 12170.84,
+        "metaDiaAcum": 12029.63,
+        "prazoMeta": 50,
+        "prazo": 42,
+        "descMeta": 45.0,
+        "desc": 48.33,
+        "posit": 4,
+        "positMeta": 29,
+        "positBase": 60,
+        "novos": 0,
+        "novosMeta": 2,
+        "devol": 0.0,
+        "ruptura": 1404.0,
+        "bonifTrade": 0.0,
+        "chave": "glanbia",
+        "em": "2026-12-16T19:00:51-03:00",
+        "mes": "11/2026"
+      }
+    }
+  }
 }
