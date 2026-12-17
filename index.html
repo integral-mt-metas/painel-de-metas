@@ -194,6 +194,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .b .wrap .mes{position:relative;justify-content:center;width:164px;min-width:0;padding-left:0;padding-right:0}.b .wrap .mes svg{position:absolute;right:15px;top:50%;margin-top:-8px}
 /* atalho do celular: as bolinhas nao ficam em cima da barrinha do iPhone */
 @media(display-mode:standalone) and (max-width:1000px){.wrap{padding-bottom:28px}}
+/* atalho do iPhone: puxar para atualizar feito pela pagina */
+.puxa{position:fixed;left:50%;top:0;z-index:9;width:46px;height:46px;margin:-52px 0 0 -23px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(60,60,74,.92);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 6px 18px rgba(0,0,0,.4);opacity:0;pointer-events:none}.puxa svg{width:22px;height:22px}.puxa.solta{transition:transform .2s,opacity .2s}.puxa.roda-ja svg{animation:g 1s linear infinite}
 </style>
 </head>
 <body class="b sem-botao">
@@ -366,6 +368,19 @@ if(!LOCAL){
    // so recarrega se mudou, e nunca no meio da escolha do mes ou olhando um mes antigo
    if(JSON.stringify(n.marcas)!==JSON.stringify(DADOS.marcas)&&livre())location.reload();}).catch(()=>{});};
  document.addEventListener("visibilitychange",conferir);addEventListener("pageshow",conferir);setInterval(conferir,120000);
+}
+/* ---- puxar para atualizar: so no atalho do iPhone (no Safari e no Android o celular ja faz) ---- */
+if(!LOCAL&&navigator.standalone===true){
+ const b=document.createElement("div");b.className="puxa";b.innerHTML=SETA;b.setAttribute("aria-hidden","true");document.body.append(b);
+ let ini=null,d=0,indo=false;
+ const por=v=>{b.style.transform=`translateY(${v}px) rotate(${v*2.4}deg)`;b.style.opacity=Math.min(v/50,1);};
+ const volta=()=>{ini=null;d=0;b.classList.add("solta");por(0);};
+ addEventListener("touchstart",e=>{if(indo)return;if(e.touches.length>1||e.target.closest("dialog")){if(ini)volta();return;}const c=e.target.closest(".card");if(c&&c.scrollTop>0)return;ini={x:e.touches[0].clientX,y:e.touches[0].clientY};d=0;b.classList.remove("solta");},{passive:true});
+ addEventListener("touchmove",e=>{if(!ini)return;const x=Math.abs(e.touches[0].clientX-ini.x),y=e.touches[0].clientY-ini.y;if(!d&&(x>12&&x>y||y<-8)){ini=null;return;}d=y>14?Math.min((y-14)*.55,96):0;por(d);},{passive:true});
+ addEventListener("touchcancel",()=>{if(ini)volta();});
+ addEventListener("touchend",()=>{if(!ini)return;if(d<66){volta();return;}ini=null;d=0;indo=true;b.classList.add("solta","roda-ja");por(80);
+  // so recarrega se a internet respondeu: no atalho, uma tela de erro nao teria saida
+  fetch("dados.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?location.reload():Promise.reject()).catch(()=>{indo=false;b.classList.remove("roda-ja");volta();});});
 }
 </script>
 </body>
