@@ -355,10 +355,16 @@ fetch(LOCAL?"/estado":"dados.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.o
 /* ---- link do celular: os numeros novos entram sozinhos (ao voltar para a pagina e a cada 2 min com ela aberta) ---- */
 if(!LOCAL){
  let visto=0;
- const conferir=()=>{if(document.hidden||!DADOS||Date.now()-visto<15000)return;visto=Date.now();
+ const livre=()=>mesVisto===mesAtual&&!document.querySelector("dialog[open]");
+ // visual novo: o atalho do iPhone guarda a pagina antiga. Compara a data dela com a do site (1 tentativa a cada 10 min por versao)
+ const versao=()=>fetch("./?t="+Date.now(),{method:"HEAD",cache:"no-store"}).then(r=>{const n=Date.parse(r.headers.get("last-modified")||"");
+  if(!r.ok||!n||n-Date.parse(document.lastModified)<2000||!livre())return;
+  const [v,q]=(sessionStorage.getItem("versao")||"").split("|");if(+v===n&&Date.now()-q<600000)return;
+  sessionStorage.setItem("versao",n+"|"+Date.now());location.reload();}).catch(()=>{});
+ const conferir=()=>{if(document.hidden||!DADOS||Date.now()-visto<15000)return;visto=Date.now();versao();
   fetch("dados.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(n=>{
    // so recarrega se mudou, e nunca no meio da escolha do mes ou olhando um mes antigo
-   if(JSON.stringify(n.marcas)!==JSON.stringify(DADOS.marcas)&&mesVisto===mesAtual&&!document.querySelector("dialog[open]"))location.reload();}).catch(()=>{});};
+   if(JSON.stringify(n.marcas)!==JSON.stringify(DADOS.marcas)&&livre())location.reload();}).catch(()=>{});};
  document.addEventListener("visibilitychange",conferir);addEventListener("pageshow",conferir);setInterval(conferir,120000);
 }
 </script>
