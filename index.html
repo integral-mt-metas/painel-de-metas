@@ -182,6 +182,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media(min-width:1001px){.b .wrap{grid-template-columns:1fr}.b .upd{grid-column:1;justify-self:center}.b .grid{grid-column:1}.b .mes{width:170px}}
 @media(max-width:1000px){.b .upd{position:static;align-self:center;margin:0 0 1.2vh}.b .mes{min-width:132px}}
 .fatbox .par{margin:clamp(6px,1vh,12px) 0 0}.fatbox .par .lbl{white-space:nowrap}
+/* data no centro exato do botao; a setinha fica solta na direita */
+.b .wrap .mes{position:relative;justify-content:center;width:164px;min-width:0;padding-left:0;padding-right:0}.b .wrap .mes svg{position:absolute;right:15px;top:50%;margin-top:-8px}
 </style>
 </head>
 <body class="b sem-botao">
