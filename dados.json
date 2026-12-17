@@ -60,7 +60,7 @@
       "meta": 9786.46,
       "faturado": 17794.7,
       "vendido": 20381.1,
-      "metaDiaAcum": 5105.98,
+      "metaDiaAcum": 5531.48,
       "prazoMeta": 50,
       "prazo": 60,
       "descMeta": 45.0,
@@ -74,7 +74,7 @@
       "ruptura": 0.0,
       "bonifTrade": 0.0,
       "chave": "glanbia",
-      "em": "2026-12-16T22:09:36-03:00",
+      "em": "2026-12-17T01:58:27-03:00",
       "mes": "12/2026"
     }
   ],
