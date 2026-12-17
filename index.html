@@ -176,11 +176,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .b .pct{color:color-mix(in srgb,var(--c) 84%,#fff)}
 @media(max-width:1000px){body::before{background:radial-gradient(120vw 52vh at 12% 14%,color-mix(in srgb,var(--brilho) 46%,transparent),transparent 72%),radial-gradient(120vw 48vh at 100% 96%,color-mix(in srgb,var(--brilho) 30%,transparent),transparent 72%)}}
 @media(prefers-reduced-transparency:reduce){body::before{display:none}.b .card{background:var(--card)}}
+/* sem o titulo "Metas" (pedido dele): so o mes, no centro */
+.so-leitor{position:absolute!important;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:1001px){.b .wrap{grid-template-columns:1fr}.b .upd{grid-column:1;justify-self:center}.b .grid{grid-column:1}.b .mes{width:170px}}
+@media(max-width:1000px){.b .upd{position:static;align-self:center;margin:0 0 1.2vh}.b .mes{min-width:132px}}
 </style>
 </head>
 <body class="b sem-botao">
 <div class="wrap">
-  <h1 id="titulo">Metas</h1>
+  <h1 id="titulo" class="so-leitor">Metas</h1>
   <div class="upd"><div><button type="button" class="mes" id="mes" aria-haspopup="dialog" title="Escolher o mês"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
