@@ -178,7 +178,7 @@ dd{margin:0;font-weight:700;white-space:nowrap;overflow:hidden}
 </div>
 <dialog class="roda" id="roda" aria-label="Escolher o mês">
   <div class="cols"><div class="col" id="roda-ano" role="listbox" tabindex="0" aria-label="Ano"></div><div class="col" id="roda-mes" role="listbox" tabindex="0" aria-label="Mês"></div></div>
-  <div class="pe"><button type="button" id="roda-hoje">Mês atual</button><button type="button" class="sim" id="roda-ok">OK</button></div></dialog>
+  <div class="pe"><button type="button" class="sim" id="roda-ok">Selecionar</button></div></dialog>
 <script>
 // aberto pelo programa do PC (127.0.0.1) = com botao; pelo link publico = so leitura
 const LOCAL=location.hostname==="127.0.0.1";
@@ -240,13 +240,12 @@ const seletor=escolheu=>{
   const doAno=(ano,m)=>{anoCheio=ano;const l=lista.filter(x=>x.endsWith(ano)).map(x=>x.slice(0,2)).sort();
     const perto=l.reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a);cm.encher(l.map(x=>({v:x,t:NOMES[x-1]})),perto);};
   const ca=coluna(document.getElementById("roda-ano"),ano=>{if(ano!==anoCheio)doAno(ano,cm.valor());});
-  const abrir=()=>{const [m,a]=mesVisto.split("/"),anos=[...new Set(lista.map(x=>x.slice(3)))].sort();roda.showModal();
+  const abrir=()=>{const [m,a]=mesAtual.split("/"),anos=[...new Set(lista.map(x=>x.slice(3)))].sort();roda.showModal();
     ca.encher(anos.map(x=>({v:x,t:x})),a);doAno(a,m);document.getElementById("roda-ano").focus();};
   const fechar=v=>{roda.close();escolheu(v);};
   const ok=()=>{const a=ca.valor();if(a!==anoCheio)doAno(a,cm.valor());fechar(cm.valor()+"/"+a);};
   document.getElementById("mes").addEventListener("click",abrir);
   document.getElementById("roda-ok").onclick=ok;
-  document.getElementById("roda-hoje").onclick=()=>fechar(mesAtual);
   roda.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.getAttribute("role")==="listbox"){e.preventDefault();ok();}if(/^Arrow/.test(e.key))e.stopPropagation();});
   roda.addEventListener("click",e=>{if(e.target===roda)roda.close();});};
 const iniciar = () => {
