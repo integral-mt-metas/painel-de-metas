@@ -146,16 +146,16 @@ dd{margin:0;font-weight:700;white-space:nowrap;overflow:hidden}
 .mes{display:inline-flex;align-items:center;justify-content:space-between;gap:8px}.mes svg{width:16px;height:16px;flex:none;color:var(--mute)}
 .roda{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:16px;width:min(330px,calc(100vw - 32px))}.roda::backdrop{background:rgba(0,0,0,.6)}
 .roda .cols{position:relative;display:grid;grid-template-columns:1fr 1.4fr;height:220px}.roda .cols::before{content:"";position:absolute;left:0;right:0;top:88px;height:44px;background:var(--card2);border-radius:12px}
-.roda .col{position:relative;height:220px;padding:88px 0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:0;-webkit-mask:linear-gradient(transparent,#000 40%,#000 60%,transparent);mask:linear-gradient(transparent,#000 40%,#000 60%,transparent)}.roda .col::-webkit-scrollbar{display:none}
-.roda .col div{height:44px;line-height:44px;text-align:center;font-size:19px;font-weight:600;color:var(--mute);scroll-snap-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}.roda .col div.on{color:#fff;font-weight:800}
-.roda .col:focus-visible div.on{text-decoration:underline;text-underline-offset:6px}
+.roda .col{position:relative;height:220px;padding:88px 0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:0;-webkit-mask:linear-gradient(transparent,#000 38%,#000 62%,transparent);mask:linear-gradient(transparent,#000 38%,#000 62%,transparent)}.roda .col::-webkit-scrollbar{display:none}
+.roda .col div{height:44px;line-height:44px;text-align:center;font-size:21px;font-weight:500;color:var(--mute);scroll-snap-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}.roda .col div.on{color:#fff}
+.roda .col span{display:block;will-change:transform}
 .roda .pe{display:flex;gap:10px;margin-top:14px}.roda .pe button{flex:1;font:700 15px Inter,system-ui,sans-serif;color:#fff;background:var(--card2);border:0;border-radius:12px;min-height:46px;cursor:pointer}.roda .pe button.sim{background:#3b6cf0}.roda .pe button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .card.vazio{min-height:180px}.card.vazio p{margin:auto;color:var(--mute);font-weight:600}
 /* vidro (estilo Liquid Glass do iPhone) na caixa do mes e no botao que a abre */
 .roda{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.09)),rgba(28,28,36,.5);border:1px solid rgba(255,255,255,.22);border-radius:30px;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.5)}
 .roda::backdrop{background:rgba(0,0,0,.28)}
 .roda .cols::before{background:rgba(255,255,255,.14);border-radius:22px;box-shadow:inset 0 1px 1px rgba(255,255,255,.3),inset 0 -1px 1px rgba(0,0,0,.15)}
-.roda .col div{color:rgba(255,255,255,.72)}
+.roda .col div{color:rgba(255,255,255,.62)}
 .roda .pe button{background:rgba(255,255,255,.14);border-radius:99px;box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}.roda .pe button:hover{background:rgba(255,255,255,.22)}
 .roda .pe button.sim{background:linear-gradient(165deg,rgba(255,255,255,.42),rgba(255,255,255,.2));border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 1px rgba(255,255,255,.65),0 4px 16px rgba(0,0,0,.2)}.roda .pe button.sim:hover{background:linear-gradient(165deg,rgba(255,255,255,.52),rgba(255,255,255,.3))}
 .wrap .mes{background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.07));border-color:rgba(255,255,255,.2);border-radius:99px;padding-left:16px;padding-right:13px;box-shadow:inset 0 1px 1px rgba(255,255,255,.35)}.wrap .mes svg{color:#fff}
@@ -224,15 +224,19 @@ const meses=()=>{
 const coluna=(el,mudou)=>{
   const ALT=44;let itens=[],alvo=null,t,resto=0;
   const i=()=>alvo??Math.min(Math.max(Math.round(el.scrollTop/ALT),0),itens.length-1);
+  // cada item fica na superficie de um cilindro: perto das pontas inclina, encolhe e se junta
+  const girar=()=>[...el.children].forEach((c,n)=>{const dist=n-el.scrollTop/ALT,ang=dist*20,s=c.firstElementChild.style;
+    if(Math.abs(ang)>=88){s.visibility="hidden";return;}
+    const rad=ang*Math.PI/180;s.visibility="";s.transform=`translateY(${126*Math.sin(rad)-dist*ALT}px) perspective(500px) rotateX(${-ang}deg)`;});
   const pintar=()=>[...el.children].forEach((c,n)=>{c.classList.toggle("on",n===i());c.setAttribute("aria-selected",n===i());});
   const ir=(n,suave)=>{alvo=Math.min(Math.max(n,0),itens.length-1);pintar();el.scrollTo({top:alvo*ALT,behavior:suave?"smooth":"instant"});clearTimeout(t);t=setTimeout(parou,suave?260:0);};
   const parou=()=>{if(alvo!==null&&Math.abs(el.scrollTop-alvo*ALT)>1)el.scrollTo({top:alvo*ALT,behavior:"instant"});const n=i();alvo=null;pintar();mudou&&mudou(itens[n].v);};
-  el.addEventListener("scroll",()=>{if(alvo!==null)return;pintar();clearTimeout(t);t=setTimeout(parou,130);},{passive:true});
+  el.addEventListener("scroll",()=>{girar();if(alvo!==null)return;pintar();clearTimeout(t);t=setTimeout(parou,130);},{passive:true});
   el.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"){alvo=null;clearTimeout(t);}});
   el.addEventListener("wheel",e=>{e.preventDefault();resto+=e.deltaY;if(Math.abs(resto)<40)return;const s=Math.sign(resto);resto=0;ir(i()+s,true);},{passive:false});
   el.addEventListener("click",e=>{const n=[...el.children].indexOf(e.target.closest("[role=option]"));if(n>=0)ir(n,true);});
   el.addEventListener("keydown",e=>{const s={ArrowDown:1,ArrowUp:-1}[e.key];if(s){e.preventDefault();ir(i()+s,true);}});
-  return {encher(l,v){itens=l;el.innerHTML=l.map(x=>`<div role="option">${x.t}</div>`).join("");ir(Math.max(l.findIndex(x=>x.v===v),0));},valor:()=>itens[i()].v};};
+  return {encher(l,v){itens=l;el.innerHTML=l.map(x=>`<div role="option"><span>${x.t}</span></div>`).join("");ir(Math.max(l.findIndex(x=>x.v===v),0));girar();},valor:()=>itens[i()].v};};
 const NOMES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const seletor=escolheu=>{
   const roda=document.getElementById("roda");let anoCheio="";
