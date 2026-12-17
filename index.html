@@ -287,7 +287,7 @@ const desenhar=()=>{document.getElementById("grid").innerHTML = doMes().map(m =>
   return `<section class="card" style="--c:${esc(m.cor)}">
     <div class="top"><span class="tag">${esc(m.tag)}</span><span class="nome">${esc(m.nome)}</span></div>
     ${linhaAt(m)}
-    <div class="big"><div class="lbl">Atingido</div><div class="pct">${pc(p)}</div></div>
+    <div class="big"><div class="lbl">Atingido geral</div><div class="pct">${pc(p)}</div></div>
     <div class="bar"><i class="v" style="width:${Math.min(p,100)}%"></i><i class="f" style="width:${Math.min(pf,100)}%"></i></div>
     <div class="duo"><div><span class="lbl"><b class="sw v"></b>Vendido</span><b>${brl(vend)}</b></div><div><span class="lbl">Meta</span><b>${brl(m.meta)}</b></div></div>
     <div class="kpis">
