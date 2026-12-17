@@ -290,7 +290,7 @@ const desenhar=()=>{document.getElementById("grid").innerHTML = doMes().map(m =>
     <div class="duo"><div><span class="lbl"><b class="sw v"></b>Vendido</span><b>${brl(vend)}</b></div><div><span class="lbl">Meta</span><b>${brl(m.meta)}</b></div></div>
     <div class="kpis">
       <div class="kpi wide fatbox">
-        <div class="row"><span class="lbl">Delta</span><span class="n">${brl(m.meta-vend)}</span></div>
+        <div class="row"><span class="lbl">Diferença geral</span><span class="n">${brl(m.meta-vend)}</span></div>
         <div class="duo par"><div><span class="lbl"><b class="sw f"></b>Faturado · ${pc(pf)}</span><b>${brl(m.faturado)}</b></div><div><span class="lbl">Em processamento</span><b>${brl(aFat)}</b></div></div>
       </div>
       <div class="kpi" style="--st:${st(m.prazo,m.prazoMeta)}"><div class="lbl">Prazo</div><div class="n">${m.prazo} dias</div><div class="m">Meta ${m.prazoMeta} dias</div></div>
