@@ -192,6 +192,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .fatbox .par{margin:clamp(6px,1vh,12px) 0 0}.fatbox .par .lbl{white-space:nowrap}
 /* data no centro exato do botao; a setinha fica solta na direita */
 .b .wrap .mes{position:relative;justify-content:center;width:164px;min-width:0;padding-left:0;padding-right:0}.b .wrap .mes svg{position:absolute;right:15px;top:50%;margin-top:-8px}
+/* atalho do celular: as bolinhas nao ficam em cima da barrinha do iPhone */
+@media(display-mode:standalone) and (max-width:1000px){.wrap{padding-bottom:28px}}
 </style>
 </head>
 <body class="b sem-botao">
