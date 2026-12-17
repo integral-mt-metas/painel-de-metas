@@ -181,6 +181,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .so-leitor{position:absolute!important;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(min-width:1001px){.b .wrap{grid-template-columns:1fr}.b .upd{grid-column:1;justify-self:center}.b .grid{grid-column:1}.b .mes{width:170px}}
 @media(max-width:1000px){.b .upd{position:static;align-self:center;margin:0 0 1.2vh}.b .mes{min-width:132px}}
+.fatbox .par{margin:clamp(6px,1vh,12px) 0 0}.fatbox .par .lbl{white-space:nowrap}
 </style>
 </head>
 <body class="b sem-botao">
@@ -289,9 +290,8 @@ const desenhar=()=>{document.getElementById("grid").innerHTML = doMes().map(m =>
     <div class="duo"><div><span class="lbl"><b class="sw v"></b>Vendido</span><b>${brl(vend)}</b></div><div><span class="lbl">Meta</span><b>${brl(m.meta)}</b></div></div>
     <div class="kpis">
       <div class="kpi wide fatbox">
-        <div class="row"><span class="lbl">Pendente</span><span class="n">${brl(aFat)}</span></div>
-        <div class="row"><span class="lbl">Saldo</span><span class="n">${brl(Math.max(m.meta-vend,0))}</span></div>
-        <div class="row sub"><span><b class="sw f"></b>Faturado · ${pc(pf)}</span><span>${brl(m.faturado)}</span></div>
+        <div class="row"><span class="lbl">Delta</span><span class="n">${brl(m.meta-vend)}</span></div>
+        <div class="duo par"><div><span class="lbl"><b class="sw f"></b>Faturado · ${pc(pf)}</span><b>${brl(m.faturado)}</b></div><div><span class="lbl">Em processamento</span><b>${brl(aFat)}</b></div></div>
       </div>
       <div class="kpi" style="--st:${st(m.prazo,m.prazoMeta)}"><div class="lbl">Prazo</div><div class="n">${m.prazo} dias</div><div class="m">Meta ${m.prazoMeta} dias</div></div>
       <div class="kpi" style="--st:${st(m.desc,m.descMeta)}"><div class="lbl">Desconto</div><div class="n">${pc(m.desc)}</div><div class="m">Meta ${pc(m.descMeta)}</div></div>
