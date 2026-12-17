@@ -1,8 +1,8 @@
 {
   "mes": "Dezembro",
-  "atualizado": "16/12/2026",
-  "hora": "22:09",
-  "diaUtil": 12,
+  "atualizado": "17/12/2026",
+  "hora": "01:57",
+  "diaUtil": 13,
   "diasUteis": 23,
   "marcas": [
     {
@@ -12,7 +12,7 @@
       "meta": 1423373.67,
       "faturado": 820366.32,
       "vendido": 849888.04,
-      "metaDiaAcum": 742629.74,
+      "metaDiaAcum": 804515.55,
       "prazoMeta": 50,
       "prazo": 55,
       "descMeta": 45.0,
@@ -26,7 +26,7 @@
       "ruptura": 17848.24,
       "bonifTrade": 0.0,
       "chave": "integralmedica",
-      "em": "2026-12-16T22:09:06-03:00",
+      "em": "2026-12-17T01:57:55-03:00",
       "mes": "12/2026"
     },
     {
