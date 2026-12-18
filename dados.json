@@ -34,11 +34,11 @@
       "nome": "Nutrify",
       "cor": "#28aa5a",
       "meta": 118688.35,
-      "faturado": 60559.46,
+      "faturado": 67761.26,
       "vendido": 67761.26,
       "metaDiaAcum": 72245.08,
       "prazoMeta": 50,
-      "prazo": 45,
+      "prazo": 48,
       "descMeta": 45.0,
       "desc": 53.83,
       "posit": 16,
@@ -50,7 +50,7 @@
       "ruptura": 355.0,
       "bonifTrade": 1002.92,
       "chave": "nutrify",
-      "em": "2026-12-18T18:23:48-03:00",
+      "em": "2026-12-18T18:41:32-03:00",
       "mes": "12/2026"
     },
     {
