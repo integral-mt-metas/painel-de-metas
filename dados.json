@@ -1,7 +1,7 @@
 {
   "mes": "Dezembro",
   "atualizado": "18/12/2026",
-  "hora": "20:40",
+  "hora": "21:38",
   "diaUtil": 14,
   "diasUteis": 23,
   "marcas": [
@@ -10,7 +10,7 @@
       "nome": "Integralmedica · Darkness",
       "cor": "#e6282d",
       "meta": 1423373.67,
-      "faturado": 1026164.0,
+      "faturado": 1043181.18,
       "vendido": 1043181.18,
       "metaDiaAcum": 866401.36,
       "prazoMeta": 50,
@@ -26,7 +26,7 @@
       "ruptura": 17848.24,
       "bonifTrade": 0.0,
       "chave": "integralmedica",
-      "em": "2026-12-18T20:40:06-03:00",
+      "em": "2026-12-18T21:38:19-03:00",
       "mes": "12/2026"
     },
     {
