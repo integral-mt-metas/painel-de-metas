@@ -1,7 +1,7 @@
 {
   "mes": "Dezembro",
   "atualizado": "19/12/2026",
-  "hora": "10:01",
+  "hora": "10:03",
   "diaUtil": 14,
   "diasUteis": 23,
   "marcas": [
@@ -50,7 +50,7 @@
       "ruptura": 355.0,
       "bonifTrade": 1251.52,
       "chave": "nutrify",
-      "em": "2026-12-18T21:38:36-03:00",
+      "em": "2026-12-19T10:03:48-03:00",
       "mes": "12/2026"
     },
     {
