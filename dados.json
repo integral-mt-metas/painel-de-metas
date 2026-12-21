@@ -1,7 +1,7 @@
 {
   "mes": "Dezembro",
   "atualizado": "21/12/2026",
-  "hora": "10:54",
+  "hora": "10:55",
   "diaUtil": 15,
   "diasUteis": 23,
   "marcas": [
@@ -36,7 +36,7 @@
       "meta": 118688.35,
       "faturado": 70141.76,
       "vendido": 70141.76,
-      "metaDiaAcum": 72245.08,
+      "metaDiaAcum": 77405.45,
       "prazoMeta": 50,
       "prazo": 48,
       "descMeta": 45.0,
@@ -50,7 +50,7 @@
       "ruptura": 355.0,
       "bonifTrade": 1251.52,
       "chave": "nutrify",
-      "em": "2026-12-19T10:03:48-03:00",
+      "em": "2026-12-21T10:55:06-03:00",
       "mes": "12/2026"
     },
     {
